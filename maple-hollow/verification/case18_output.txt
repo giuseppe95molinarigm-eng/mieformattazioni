@@ -1,0 +1,5 @@
+TRUE   8:40 (watch 10 min fast, E1+E2): could be in Room 6 -> ['Simon Arkwright']
+NAIVE  8:50 (watch read as is): could be in Room 6 -> ['Rafael Duarte', 'Marjorie Pike', 'Simon Arkwright']
+STAGED 9:15 (Quill's stopped watch, E4): could be in Room 6 -> ['Prudence Hale', 'Rafael Duarte', 'Marjorie Pike', 'Gus Ferraro']
+
+UNIQUE at 8:40, and still unique for any time from 8:36 to 8:44.

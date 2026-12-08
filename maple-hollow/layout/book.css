@@ -1,0 +1,172 @@
+/* Murder in Maple Hollow — interior styles (8.5 x 11 in, black & white) */
+@font-face { font-family: "Baskerville MH"; src: url("fonts/LibreBaskerville[wght].ttf"); font-weight: 400 700; font-style: normal; }
+@font-face { font-family: "Baskerville MH"; src: url("fonts/LibreBaskerville-Italic[wght].ttf"); font-weight: 400 700; font-style: italic; }
+@font-face { font-family: "Playfair MH"; src: url("fonts/PlayfairDisplay[wght].ttf"); font-weight: 400 900; font-style: normal; }
+@font-face { font-family: "Playfair MH"; src: url("fonts/PlayfairDisplay-Italic[wght].ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Work MH"; src: url("fonts/WorkSans[wght].ttf"); font-weight: 100 900; }
+@font-face { font-family: "Typewriter MH"; src: url("fonts/SpecialElite-Regular.ttf"); }
+
+:root {
+  --ink: #1c1a19;
+  --mid: #5b5652;
+  --soft: #8d8782;
+  --rule: #b9b3ad;
+  --tint: #ecebe8;
+  --tint2: #f6f5f3;
+  --serif: "Baskerville MH", Georgia, serif;
+  --display: "Playfair MH", Georgia, serif;
+  --sans: "Work MH", Helvetica, sans-serif;
+  --type: "Typewriter MH", "Courier New", monospace;
+}
+
+@page { size: 8.5in 11in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #d9d6d2; }
+body { font-family: var(--serif); color: var(--ink); font-size: 10pt; line-height: 1.48; }
+
+/* ---------- page frame ---------- */
+.page {
+  width: 8.5in; height: 11in; position: relative; overflow: hidden;
+  background: #fff; margin: 0 auto 0.3in; page-break-after: always; break-after: page;
+  padding: 0.62in 0.6in 0.75in 0.875in;          /* recto: gutter on the left */
+}
+.page.verso { padding: 0.62in 0.875in 0.75in 0.6in; } /* verso: gutter on the right */
+@media print { body { background: none; } .page { margin: 0; } }
+
+.folio {
+  position: absolute; bottom: 0.38in; left: 0.875in; right: 0.6in;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--sans); font-size: 7.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid);
+  border-top: 0.6pt solid var(--rule); padding-top: 5pt;
+}
+.verso .folio { left: 0.6in; right: 0.875in; flex-direction: row-reverse; }
+.folio .num { font-family: var(--display); font-size: 11pt; letter-spacing: 0; color: var(--ink); font-weight: 700; }
+
+/* ---------- case header ---------- */
+.case-head { display: grid; grid-template-columns: auto 1fr auto; gap: 0 14pt; align-items: end;
+  border-bottom: 2.2pt solid var(--ink); padding-bottom: 8pt; margin-bottom: 4pt; }
+.case-no { font-family: var(--display); font-weight: 900; font-size: 54pt; line-height: 0.8; }
+.case-no small { display: block; font-family: var(--sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.3em; margin-bottom: 6pt; }
+.case-title { font-family: var(--display); font-size: 25pt; font-weight: 700; line-height: 1.02; font-style: italic; }
+.case-meta { text-align: right; font-family: var(--sans); font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.7; }
+.case-meta .leaves svg { width: 13pt; height: 13pt; margin-left: 2pt; vertical-align: -2pt; }
+.case-meta .type { display: inline-flex; align-items: center; gap: 4pt; font-weight: 700; }
+.case-meta .type svg { width: 13pt; height: 13pt; }
+.subrule { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 7.5pt; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--mid); border-bottom: 0.6pt solid var(--ink); padding-bottom: 4pt; margin-bottom: 14pt; }
+.cont-head { font-family: var(--sans); font-size: 7.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid);
+  border-bottom: 1.2pt solid var(--ink); padding-bottom: 5pt; margin-bottom: 14pt; display: flex; justify-content: space-between; }
+.cont-head b { color: var(--ink); }
+
+/* ---------- text ---------- */
+p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+.scene p:first-child::first-letter { font-family: var(--display); font-weight: 900; float: left; font-size: 40pt; line-height: 0.82; padding: 3pt 5pt 0 0; }
+.scene { margin-bottom: 8pt; }
+h3 { font-family: var(--sans); font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; margin: 10pt 0 5pt; }
+h3.line { display: flex; align-items: center; gap: 8pt; }
+h3.line::after { content: ""; flex: 1; border-top: 0.6pt solid var(--ink); }
+em { font-style: italic; }
+
+/* ---------- question box ---------- */
+.question { border: 1.6pt solid var(--ink); padding: 8pt 12pt 8pt 12pt; margin: 10pt 0 10pt; position: relative; background: var(--tint2); }
+.question::before { content: "THE QUESTION"; position: absolute; top: -6.5pt; left: 10pt; background: #fff; padding: 0 5pt;
+  font-family: var(--sans); font-weight: 700; font-size: 7.5pt; letter-spacing: 0.24em; }
+.question p { font-family: var(--display); font-size: 13pt; line-height: 1.32; margin: 0; text-align: left; font-style: italic; }
+
+/* ---------- clue list ---------- */
+ol.clues { list-style: none; padding: 0; margin: 0; counter-reset: c; }
+ol.clues li { counter-increment: c; position: relative; padding: 3pt 0 3pt 30pt; border-bottom: 0.5pt dotted var(--rule); }
+ol.clues li::before { content: counter(c); position: absolute; left: 0; top: 2pt; width: 18pt; height: 18pt; border: 1pt solid var(--ink);
+  border-radius: 50%; text-align: center; font-family: var(--display); font-weight: 700; font-size: 9.5pt; line-height: 16pt; }
+ol.clues li .aside { color: var(--mid); font-style: italic; }
+
+/* ---------- evidence cards ---------- */
+.evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; }
+.card { border: 0.8pt dashed var(--ink); padding: 5pt 8pt 4pt; font-size: 9pt; line-height: 1.38; break-inside: avoid; }
+.card.wide { grid-column: 1 / -1; }
+.card .tag { font-family: var(--type); font-size: 9pt; display: flex; justify-content: space-between; border-bottom: 0.5pt solid var(--rule);
+  margin-bottom: 2pt; padding-bottom: 1pt; }
+.card .tag b { font-weight: normal; background: var(--ink); color: #fff; padding: 0 4pt; }
+.card p { margin: 0 0 3pt; text-align: left; }
+.typed { font-family: var(--type); font-size: 9pt; line-height: 1.45; }
+.ledger { width: 100%; border-collapse: collapse; font-family: var(--type); font-size: 9.6pt; margin: 3pt 0; }
+.ledger td, .ledger th { border-bottom: 0.5pt solid var(--rule); padding: 1pt 4pt; text-align: left; }
+.ledger th { font-family: var(--sans); font-size: 7pt; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ---------- know box ---------- */
+.know { background: var(--tint); padding: 8pt 11pt; margin: 8pt 0 10pt; font-size: 9.6pt; }
+.know dl { display: grid; grid-template-columns: auto 1fr; gap: 1pt 10pt; margin: 0; }
+.know dt { font-family: var(--sans); font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; padding-top: 2pt; }
+.know dd { margin: 0; }
+
+/* ---------- suspects ---------- */
+.suspects { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 14pt; margin: 4pt 0 8pt; font-size: 9.4pt; }
+.suspects div { border-left: 2pt solid var(--ink); padding: 1pt 0 1pt 7pt; line-height: 1.38; }
+.suspects b { font-family: var(--display); font-size: 11pt; }
+
+/* ---------- logic grid ---------- */
+.lgrid { border-collapse: collapse; margin: 0 auto; font-family: var(--sans); }
+.lgrid td { width: 0.34in; height: 0.34in; border: 0.6pt solid var(--soft); padding: 0; }
+.lgrid td.blk-r { border-right: 1.8pt solid var(--ink); }
+.lgrid td.blk-b { border-bottom: 1.8pt solid var(--ink); }
+.lgrid td.blk-t { border-top: 1.8pt solid var(--ink); }
+.lgrid td.blk-l { border-left: 1.8pt solid var(--ink); }
+.lgrid th { font-weight: 500; font-size: 8pt; padding: 0 5pt; text-align: right; white-space: nowrap; }
+.lgrid th.cat { font-weight: 700; font-size: 6.8pt; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
+.lgrid th.rot { height: 1.05in; vertical-align: bottom; padding: 0 0 5pt; width: 0.34in; }
+.lgrid th.rot span { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; text-align: left; white-space: nowrap; }
+.lgrid th.side { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 0 3pt; }
+.lgrid .void { border: none; }
+
+/* ---------- answer table ---------- */
+.answer { width: 100%; border-collapse: collapse; margin-top: 4pt; font-size: 9pt; }
+.answer th { font-family: var(--sans); font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; text-align: left; border-bottom: 1.2pt solid var(--ink); padding: 3pt 6pt; }
+.answer td { border-bottom: 0.6pt solid var(--rule); height: 0.32in; padding: 0 6pt; }
+.answer td:first-child { font-family: var(--display); font-weight: 700; width: 0.8in; }
+
+/* ---------- notes area ---------- */
+.notes { background-image: linear-gradient(to bottom, transparent calc(100% - 0.6pt), var(--rule) calc(100% - 0.6pt));
+  background-size: 100% 0.3in; border-top: 0.6pt solid var(--rule); position: relative; }
+.notes-label { font-family: var(--sans); font-size: 7pt; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); margin: 10pt 0 2pt; }
+
+/* ---------- alibi board / timeline ---------- */
+table.board { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 7.6pt; }
+table.board th { font-weight: 600; padding: 2pt 0; }
+table.board th.time { font-size: 7pt; text-align: center; border-bottom: 1.2pt solid var(--ink); }
+table.board td { border: 0.6pt solid var(--soft); height: 0.38in; }
+table.board td.name { border: none; border-bottom: 0.6pt solid var(--soft); font-family: var(--display); font-weight: 700; font-size: 9.5pt; padding-right: 6pt; white-space: nowrap; width: 1.35in; height: 0.38in; }
+table.board td.half { border-left: 1.4pt solid var(--ink); }
+
+/* ---------- figures ---------- */
+figure { margin: 6pt 0 8pt; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-family: var(--sans); font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); margin-top: 3pt; }
+
+/* ---------- solutions ---------- */
+.sol-head { border-bottom: 1.6pt solid var(--ink); display: flex; align-items: baseline; gap: 12pt; padding-bottom: 5pt; margin-bottom: 10pt; }
+.sol-head .n { font-family: var(--display); font-weight: 900; font-size: 30pt; line-height: 0.9; }
+.sol-head .t { font-family: var(--display); font-style: italic; font-size: 17pt; font-weight: 700; }
+.sol-head .k { margin-left: auto; font-family: var(--sans); font-size: 7pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); }
+.sol p { font-size: 9.6pt; line-height: 1.48; }
+.sol .step { display: grid; grid-template-columns: 0.62in 1fr; gap: 8pt; margin-bottom: 4pt; }
+.sol .step .s { font-family: var(--sans); font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; padding-top: 3pt; }
+.verdict { border: 1.6pt solid var(--ink); padding: 7pt 11pt; margin: 8pt 0; font-size: 10pt; }
+.verdict b.who { font-family: var(--display); font-size: 13pt; }
+.why-not { border-left: 2pt solid var(--soft); padding-left: 9pt; margin: 6pt 0; font-size: 9.2pt; }
+.why-not p { font-size: 9.2pt; }
+.small { font-size: 8.6pt; }
+.center { text-align: center; }
+.two-col { columns: 2; column-gap: 0.3in; }
+.two-col p { break-inside: avoid-column; }
+
+/* ---------- front matter ---------- */
+.half-title { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%; }
+.half-title .kicker { font-family: var(--sans); letter-spacing: 0.4em; font-size: 8pt; text-transform: uppercase; }
+.half-title h1 { font-family: var(--display); font-size: 54pt; line-height: 0.95; margin: 14pt 0 8pt; font-weight: 900; }
+.half-title h1 i { font-weight: 400; font-size: 30pt; display: block; margin-bottom: 4pt; }
+.half-title .sub { font-family: var(--display); font-style: italic; font-size: 15pt; }
+.half-title .proof { margin-top: 40pt; border: 1pt solid var(--ink); padding: 10pt 18pt; font-family: var(--sans); font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.8; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 18pt; margin: 6pt 0 10pt; font-size: 9.2pt; }
+.legend div { display: grid; grid-template-columns: 22pt 1fr; gap: 6pt; align-items: start; }
+.legend svg { width: 18pt; height: 18pt; }
+.legend b { font-family: var(--sans); font-size: 7.5pt; letter-spacing: 0.14em; text-transform: uppercase; display: block; }

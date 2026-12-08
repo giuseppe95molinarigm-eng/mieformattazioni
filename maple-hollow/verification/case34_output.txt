@@ -1,0 +1,22 @@
+Wall clock offset: 15 minutes slow
+
+== CORRECT reading (clock 15 min slow)
+   true draw times: 8:00, 8:20, 8:40, 9:00, 9:20, 9:40; Amos last seen alive at 9:40
+   arrival orders consistent with all facts (of 120): 1
+     Hollis Grange -> June Tuttle -> Lorraine Vickery -> Pete Szymanski -> Ada Moreau
+   visitors who could be with Amos after the last draw ended (9:42): ['Ada Moreau']
+
+== NAIVE reading (log taken at face value)
+   true draw times: 7:45, 8:05, 8:25, 8:45, 9:05, 9:25; Amos last seen alive at 9:25
+   arrival orders consistent with all facts (of 120): 1
+     Hollis Grange -> June Tuttle -> Lorraine Vickery -> Pete Szymanski -> Ada Moreau
+   visitors who could be with Amos after the last draw ended (9:27): ['Ada Moreau', 'Pete Szymanski']
+
+Windows (correct reading) - earliest arrival / latest departure per visitor:
+   Hollis Grange     arrives no earlier than 7:45, leaves no later than 8:28
+   June Tuttle       arrives no earlier than 8:23, leaves no later than 8:39
+   Lorraine Vickery  arrives no earlier than 8:46, leaves no later than 9:14
+   Pete Szymanski    arrives no earlier than 9:23, leaves no later than 9:38
+   Ada Moreau        arrives no earlier than 9:43, leaves no later than 10:19
+
+UNIQUE: one order, one possible killer.

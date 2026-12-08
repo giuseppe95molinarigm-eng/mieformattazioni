@@ -1,0 +1,15 @@
+Solutions with all 8 clues: 1
+  Table 1: Harriet Boone    maple pecan  red apron
+  Table 2: Wendell Sykes    apple crumb  blue apron
+  Table 3: Opal Greenleaf   pumpkin      green apron
+  Table 4: Delia Marchetti  blueberry    yellow apron
+  -> Baker in the red apron: Harriet Boone
+
+Without clue 1: 4 solution(s)  (clue is necessary)
+Without clue 2: 4 solution(s)  (clue is necessary)
+Without clue 3: 9 solution(s)  (clue is necessary)
+Without clue 4: 12 solution(s)  (clue is necessary)
+Without clue 5: 14 solution(s)  (clue is necessary)
+Without clue 6: 4 solution(s)  (clue is necessary)
+Without clue 7: 2 solution(s)  (clue is necessary)
+Without clue 8: 2 solution(s)  (clue is necessary)
