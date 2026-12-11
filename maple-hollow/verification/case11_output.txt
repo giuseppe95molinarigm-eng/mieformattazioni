@@ -1,0 +1,15 @@
+worlds: 14400  solutions: 1
+  Cornelius  card=417  carrel=2
+  Beatrix    card=638  carrel=1
+  Hamish     card=522  carrel=5
+  Imogen     card=751  carrel=4
+  Wallace    card=809  carrel=3
+necessity of each clue (solutions without it):
+  without 1    -> 21 solutions
+  without 2    -> 18 solutions
+  without 3    -> 24 solutions
+  without 4    -> 14 solutions
+  without 5    -> 6 solutions
+  without 6    -> 12 solutions
+card 0522 (The Compleat Angler, the killer): Hamish
+card 0417 (finale thread): Cornelius

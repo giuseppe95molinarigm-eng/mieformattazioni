@@ -1,0 +1,13 @@
+corrected
+  Ida         longest unconfirmed stretch:  9 min 
+  Walter      longest unconfirmed stretch: 10 min 
+  Rosie       longest unconfirmed stretch: 18 min 
+  Clarabelle  longest unconfirmed stretch: 21 min <-- could have done it
+  Hiram       longest unconfirmed stretch: 19 min 
+naive (camera time taken at face value)
+  Ida         longest unconfirmed stretch: 14 min 
+  Walter      longest unconfirmed stretch: 10 min 
+  Rosie       longest unconfirmed stretch: 18 min 
+  Clarabelle  longest unconfirmed stretch: 21 min <-- could have done it
+  Hiram       longest unconfirmed stretch: 25 min <-- could have done it
+killer: Clarabelle | naive reading would accuse: ['Clarabelle', 'Hiram']

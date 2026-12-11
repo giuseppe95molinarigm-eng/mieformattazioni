@@ -1,0 +1,11 @@
+seatings: 120  solutions: 1
+  row 1 L: Ophelia
+  row 1 R: Ned
+  row 2 L: Sunny
+  row 3 L: Barney
+  row 3 R: Gwendolyn
+  without clue 1: 2 solutions
+  without clue 2: 2 solutions
+  without clue 3: 6 solutions
+  without clue 4: 4 solutions
+directly behind Leland (killer): Gwendolyn

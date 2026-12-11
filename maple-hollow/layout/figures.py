@@ -273,3 +273,53 @@ def river_bend(names=None):
   {alders}<text x="212" y="226" text-anchor="middle" font-size="10.5">alders</text>
   {''.join(marks)}
 </svg>"""
+
+
+def hay_wagon(names=None, blank=False):
+    """Case 9: the hay wagon from above, tractor at the top. names: {(row, side): name}."""
+    seats = []
+    for r in (1, 2, 3):
+        for side, x in (("L", 210), ("R", 330)):
+            y = 92 + (r - 1) * 62
+            shade = (r, side) == (2, "R")
+            seats.append(f'<rect x="{x}" y="{y}" width="100" height="44" rx="4" fill="{TINT if shade else "#fff"}" stroke="{INK}" stroke-width="1.6"/>')
+            label = "LELAND" if shade else (names or {}).get((r, side), "")
+            if label:
+                seats.append(f'<text x="{x + 50}" y="{y + 27}" text-anchor="middle" font-size="12" font-weight="{700 if shade else 400}">{label}</text>')
+            elif blank:
+                seats.append(f'<line x1="{x + 12}" y1="{y + 32}" x2="{x + 88}" y2="{y + 32}" stroke="{INK}" stroke-width="1"/>')
+        seats.append(f'<text x="186" y="{92 + (r - 1) * 62 + 27}" text-anchor="end" font-size="11" font-weight="700" letter-spacing="1">ROW {r}</text>')
+    return f"""<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="2" y="2" width="636" height="296" fill="none" stroke="{INK}" stroke-width="1.6"/>
+  <rect x="270" y="10" width="100" height="40" rx="6" fill="{INK}"/>
+  <text x="320" y="35" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" fill="#fff">TRACTOR</text>
+  <path d="M320 50 V74" stroke="{INK}" stroke-width="3"/>
+  <rect x="196" y="76" width="248" height="200" fill="none" stroke="{INK}" stroke-width="2.4"/>
+  <text x="560" y="40" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1">FORWARD</text>
+  <path d="M560 120 V52 m-8 10 l8 -10 l8 10" fill="none" stroke="{INK}" stroke-width="1.6"/>
+  <text x="260" y="292" text-anchor="middle" font-size="11" letter-spacing="1">LEFT SIDE</text>
+  <text x="380" y="292" text-anchor="middle" font-size="11" letter-spacing="1">RIGHT SIDE</text>
+  <text x="470" y="180" font-size="11">Everyone faces</text><text x="470" y="195" font-size="11">forward, toward</text><text x="470" y="210" font-size="11">the tractor.</text>
+  {''.join(seats)}
+</svg>"""
+
+
+def reading_room():
+    """Case 11: five carrels along the wall, the card-catalog alcove, Mabel's desk."""
+    carrels = "".join(
+        f'<rect x="{60 + i * 96}" y="40" width="80" height="56" fill="#fff" stroke="{INK}" stroke-width="1.6"/>'
+        f'<text x="{100 + i * 96}" y="74" text-anchor="middle" {SERIF} font-weight="700" font-size="17">{i + 1}</text>'
+        for i in range(5))
+    return f"""<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="2" y="2" width="636" height="216" fill="none" stroke="{INK}" stroke-width="1.6"/>
+  <path d="M40 30 H540" stroke="{INK}" stroke-width="4"/>
+  <text x="290" y="22" text-anchor="middle" font-size="11" letter-spacing="2" font-weight="600">WINDOW WALL · CARRELS 1–5</text>
+  {carrels}
+  <rect x="556" y="30" width="72" height="110" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>
+  <text x="592" y="70" text-anchor="middle" font-size="11" font-weight="700">CARD</text>
+  <text x="592" y="85" text-anchor="middle" font-size="11" font-weight="700">CATALOG</text>
+  <text x="592" y="104" text-anchor="middle" font-size="10.5">alcove</text>
+  <rect x="200" y="150" width="200" height="44" fill="{INK}"/>
+  <text x="300" y="177" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#fff">CIRCULATION DESK · MABEL</text>
+  <text x="40" y="206" font-size="10.5">Carrels are numbered 1 to 5 from the door; “right after” means the next number up.</text>
+</svg>"""

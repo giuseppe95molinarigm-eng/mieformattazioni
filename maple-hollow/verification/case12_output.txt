@@ -1,0 +1,7 @@
+  Doug        pace  8  extra after Mile 1: 0  recorded stop: 0  unexplained: 0  
+  Penny       pace  9  extra after Mile 1: 0  recorded stop: 0  unexplained: 0  
+  Ike         pace 10  extra after Mile 1: 5  recorded stop: 5  unexplained: 0  
+  Marguerite  pace 10  extra after Mile 1: 5  recorded stop: 0  unexplained: 5  <-- could have done it
+  Carlos      pace 11  extra after Mile 1: 0  recorded stop: 0  unexplained: 0  
+  Rhoda       pace 14  extra after Mile 1: 0  recorded stop: 0  unexplained: 0  
+killer: ['Marguerite'] | ignoring the first-aid log: ['Ike', 'Marguerite']

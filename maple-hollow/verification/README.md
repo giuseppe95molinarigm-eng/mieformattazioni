@@ -1,4 +1,4 @@
-# Verifiche di unicità — casi campione
+# Verifiche di unicità
 
 Ogni script si esegue con `python3 <file>.py` (nessuna dipendenza esterna). L'output salvato è nel file `*_output.txt` accanto.
 
@@ -27,6 +27,23 @@ Gli alibi degli innocenti poggiano solo su documenti o su persone che non sono s
 - Finestre ricavate dallo script, riportate identiche nella soluzione: Hollis 7:45–8:28, June 8:23–8:39, Lorraine 8:46–9:14, Pete 9:23–9:38, Ada dalle 9:43.
 
 **Convenzione esplicitata sulla pagina.** La Chief dichiara di credere a ciò che i visitatori dicono su neve, luci e sciroppo (dichiarazioni raccolte prima che chiunque sapesse dell'orologio e del registro). L'unica affermazione in dubbio è "era vivo quando sono uscito". Così il lettore sa esattamente su quali dichiarazioni può contare. Inoltre i limiti di Pete (madre) e di Ada (scontrino di Gus) vengono da testimoni non sospettati, quindi il punto decisivo regge anche se Pete o Ada mentissero su tutto.
+
+## Parte Uno — casi 1–12 (script `caseNN_*.py`, output in `caseNN_output.txt`)
+`gridlib.py` contiene gli strumenti comuni: enumera tutti i mondi possibili, conta le soluzioni e, per ogni indizio, conta quante soluzioni ci sarebbero senza di esso.
+
+| Caso | Tipo | Spazio enumerato | Risultato |
+|---|---|---|---|
+| 1 Reading of the Will | GRID | 13.824 | 1 soluzione (Mortimer); ogni indizio necessario |
+| 2 Last Call at the Copper Kettle | MAP | 120 disposizioni | 1 (Lyle sullo sgabello 6); ogni indizio necessario |
+| 4 The Book Club… | WITNESS | 5 ipotesi di colpevole | solo con Josephine le affermazioni false sono esattamente 2 |
+| 5 The Rare Book Room | TIMELINE | 720 ordini | 1 (Felix senza timbro); ogni indizio necessario |
+| 6 Death on the Covered Bridge | MAP | 24 | 1; la tabella delle visuali smentisce Jasper |
+| 7 The Doctor Is In ◆ | GRID | 13.824 | 1 (Fergus, aconito); 8 indizi minimi (ricerca su bitset) |
+| 8 Scarecrow Row | ALIBI | buchi negli alibi, fotocamera +10 min | solo Clarabelle ha ≥ 20 min (lettura ingenua: anche Hiram) |
+| 9 Hayride to Nowhere | MAP | 120 | 1 (Gwendolyn dietro Leland); ogni indizio necessario |
+| 10 Stop the Presses | TIMELINE | 4 sospettati × ora | morte alle 10:15 → solo Henrietta (ingenuo 10:07 → Lorna) |
+| 11 The Card Catalog ◆ | GRID | 14.400 | 1 (Hamish, scheda 0522); ogni indizio necessario |
+| 12 Turkey Trot | TIMELINE | 6 corridori | solo Marguerite ha minuti persi non giustificati (ingenuo: anche Ike) |
 
 ## Alternative plausibili escluse (in sintesi)
 - **Caso 3:** se si pensa che "accanto alla torta di zucca" o "tavolo dispari" ammettano più letture, la disposizione in fila dei tavoli è stampata sia nel testo sia nella pianta.
