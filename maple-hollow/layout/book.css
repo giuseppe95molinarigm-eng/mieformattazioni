@@ -224,3 +224,20 @@ table.shoebox td:first-child { width: 0.55in; font-family: var(--caps); font-wei
 .hint p { margin: 0 0 3pt; text-align: left; }
 .hint-case { font-family: var(--caps); font-weight: 700; font-size: 12pt; margin: 10pt 0 4pt; border-bottom: 0.75pt solid var(--ink); padding-bottom: 2pt; }
 
+
+/* ---------- date-due slips (case 5) ---------- */
+.slips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 4pt 0 10pt; }
+.slip { border: 0.9pt solid var(--ink); padding: 5pt 8pt 6pt; font-size: 9.6pt; line-height: 1.35; }
+.slip .lib { font-family: var(--caps); font-weight: 700; font-size: 7.5pt; letter-spacing: 0.12em; border-bottom: 0.6pt solid var(--soft);
+  padding-bottom: 2pt; margin-bottom: 3pt; }
+.slip .stamp { font-family: var(--type); font-size: 11pt; margin-top: 4pt; }
+.slip.blank { border-style: dashed; }
+
+/* ---------- Dr. Ashby's poster (case 7) ---------- */
+.poster { border: 2pt solid var(--ink); outline: 0.75pt solid var(--ink); outline-offset: 3pt; padding: 10pt 14pt 8pt; margin: 6pt 4pt 12pt; }
+.poster h4 { font-family: var(--deco); font-weight: 900; font-size: 17pt; text-align: center; margin: 0; line-height: 1.1; }
+.poster .by { text-align: center; font-family: var(--caps); font-size: 8pt; letter-spacing: 0.16em; font-weight: 700; margin: 3pt 0 8pt; }
+.poster dl { display: grid; grid-template-columns: 1.25in 1fr; gap: 5pt 10pt; margin: 0; font-size: 9.8pt; line-height: 1.38; }
+.poster dt { font-family: var(--caps); font-weight: 700; font-size: 9pt; }
+.poster dt i { display: block; font-family: var(--serif); font-weight: 400; font-size: 8.5pt; text-transform: none; letter-spacing: 0; }
+.poster dd { margin: 0; }

@@ -154,3 +154,20 @@ def brush(color="#1c1a19", cls="brush"):
 def sprig_pair(text, cls="sprig-line"):
     """Text flanked by two sprigs, as "~ IN ~" on the cover."""
     return f'<div class="{cls}">{sprig(True)}<span>{text}</span>{sprig()}</div>'
+
+
+def simple_grid(row_label, rows, col_label, cols, cell="0.36in"):
+    """One-category elimination grid (people x positions), same look as the logic grids."""
+    h = [f'<table class="lgrid"><tr><th class="void"></th><th class="void"></th><th class="cat" colspan="{len(cols)}">{col_label}</th></tr>']
+    h.append('<tr><th class="void"></th><th class="void"></th>' +
+             "".join(f'<th style="text-align:center;padding:0 0 3pt;font-weight:600">{c}</th>' for c in cols) + "</tr>")
+    for i, r in enumerate(rows):
+        row = f'<tr>{"<th class=\"side cat\" rowspan=\"%d\">%s</th>" % (len(rows), row_label) if i == 0 else ""}<th>{r}</th>'
+        for j in range(len(cols)):
+            cls = ["blk-t"] if i == 0 else []
+            if i == len(rows) - 1: cls.append("blk-b")
+            if j == 0: cls.append("blk-l")
+            if j == len(cols) - 1: cls.append("blk-r")
+            row += f'<td class="{" ".join(cls)}" style="width:{cell};height:{cell}"></td>'
+        h.append(row + "</tr>")
+    return "\n".join(h) + "</table>"

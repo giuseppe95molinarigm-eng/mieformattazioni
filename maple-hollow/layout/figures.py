@@ -1,7 +1,7 @@
 """Diagrams for the interior (pure SVG, black & white).
 
-Every figure is drawn on a 640-unit-wide canvas and printed full text width (6.65 in = 479 pt),
-so 1 unit = 0.75 pt. Rule: no label below 10.5 units (= 7.9 pt printed). Fills: white or #dcdad6.
+Every figure is drawn on a 640-unit-wide canvas and printed at most full text width (7.05 in = 508 pt),
+so 1 unit <= 0.79 pt. Rule: no label below 10.5 units (= 7.9 pt at 0.75 pt/unit). Fills: white or #dcdad6.
 """
 
 INK = "#1c1a19"
@@ -154,4 +154,122 @@ def town_map():
   <path d="M606 330 l12 -14 l12 14 v12 h-24 z" fill="{INK}"/>
   <text x="598" y="376" text-anchor="end" font-size="12">Vickery Sugarhouse</text>
   <path d="M36 356 l6 -18 l6 18 l-6 -5 z" fill="{INK}"/><text x="42" y="372" text-anchor="middle" font-size="11">N</text>
+</svg>"""
+
+
+def ink_blot(x, y, w, h):
+    """An irregular spill with a few drips, covering the box (x, y, w, h)."""
+    import math
+    pts = []
+    for k in range(28):
+        a = 2 * math.pi * k / 28
+        r = 1 + 0.10 * math.sin(5 * a) + 0.06 * math.cos(9 * a + 1)
+        pts.append((x + w / 2 + (w / 2 + 8) * r * math.cos(a), y + h / 2 + (h / 2 + 6) * r * math.sin(a)))
+    d = "M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in pts) + " Z"
+    drips = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{INK}"/>' for cx, cy, r in
+                    ((x + w + 26, y + 18, 5), (x + w + 40, y + 34, 3), (x - 20, y + h - 10, 4)))
+    return f'<path d="{d}" fill="{INK}"/>{drips}'
+
+
+def appointment_book():
+    rows = [("9:00", ""), ("10:00", ""), ("11:00", ""), ("12:00", ""), ("1:00", "Reading of the Will — Marsh estate")]
+    lines = []
+    for i, (t, txt) in enumerate(rows):
+        y = 78 + i * 34
+        lines.append(f'<line x1="40" y1="{y + 10}" x2="600" y2="{y + 10}" stroke="#8d8782" stroke-width="1"/>'
+                     f'<text x="52" y="{y}" {SERIF} font-weight="700" font-size="15">{t}</text>')
+        if txt:
+            lines.append(f'<text x="140" y="{y}" {SERIF} font-style="italic" font-size="15">{txt}</text>')
+    return f"""<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="20" y="8" width="600" height="244" fill="#fff" stroke="{INK}" stroke-width="1.6"/>
+  <line x1="122" y1="46" x2="122" y2="252" stroke="#8d8782" stroke-width="1"/>
+  <text x="40" y="36" font-size="11" letter-spacing="2" font-weight="700">A. T. QUIMBY, ESQ. · APPOINTMENTS</text>
+  <text x="600" y="36" text-anchor="end" {SERIF} font-style="italic" font-size="14">Thursday</text>
+  <line x1="40" y1="46" x2="600" y2="46" stroke="{INK}" stroke-width="1.2"/>
+  {''.join(lines)}
+  {ink_blot(150, 70, 320, 104)}
+</svg>"""
+
+
+def diner_counter(tickets=None, blank=False):
+    """The Copper Kettle's counter seen from above. tickets: {stool: text} or None; blank: name lines for the worksheet."""
+    stools = []
+    for i in range(1, 7):
+        x = 84 + (i - 1) * 76
+        stools.append(f'<circle cx="{x}" cy="160" r="17" fill="#fff" stroke="{INK}" stroke-width="1.6"/>'
+                      f'<text x="{x}" y="166" text-anchor="middle" {SERIF} font-weight="700" font-size="16">{i}</text>')
+        if tickets is not None:
+            t = tickets.get(i)
+            if t:
+                lines = t.split("|")
+                stools.append(f'<rect x="{x - 33}" y="188" width="66" height="54" fill="#fff" stroke="{INK}" stroke-width="1"/>'
+                              f'<text x="{x}" y="203" text-anchor="middle" font-size="10.5" letter-spacing="1" font-weight="600">TICKET</text>'
+                              + "".join(f'<text x="{x}" y="{220 + 14 * k}" text-anchor="middle" {SERIF} font-style="italic" font-size="12.5">{ln}</text>'
+                                        for k, ln in enumerate(lines)))
+            else:
+                stools.append(f'<text x="{x}" y="214" text-anchor="middle" {SERIF} font-style="italic" font-size="12.5">no ticket</text>')
+        if blank:
+            stools.append(f'<line x1="{x - 34}" y1="224" x2="{x + 34}" y2="224" stroke="{INK}" stroke-width="1"/>')
+    return f"""<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="2" y="2" width="636" height="246" fill="none" stroke="{INK}" stroke-width="1.6"/>
+  <rect x="2" y="2" width="460" height="56" fill="{TINT}" stroke="{INK}" stroke-width="1"/>
+  <text x="232" y="36" text-anchor="middle" font-size="11" letter-spacing="2" font-weight="600">GRILL · KITCHEN (GUS, 9:30–10:00)</text>
+  <rect x="40" y="104" width="440" height="34" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>
+  <text x="250" y="126" text-anchor="middle" font-size="11" letter-spacing="2" font-weight="600">COUNTER</text>
+  <rect x="48" y="78" width="40" height="22" fill="{INK}"/><text x="68" y="73" text-anchor="middle" font-size="10.5" font-weight="600">REGISTER</text>
+  <rect x="412" y="64" width="68" height="40" fill="#fff" stroke="{INK}" stroke-width="1.6"/>
+  <text x="446" y="88" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1">PIE CASE</text>
+  <rect x="500" y="14" width="126" height="104" fill="#fff" stroke="{INK}" stroke-width="1.6"/>
+  <rect x="530" y="44" width="66" height="44" fill="{TINT}" stroke="{INK}" stroke-width="1"/>
+  <text x="563" y="34" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1">CORNER BOOTH</text>
+  <text x="563" y="71" text-anchor="middle" {SERIF} font-style="italic" font-size="13">Walt</text>
+  <path d="M500 130 H626 M500 244 V130" stroke="{INK}" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+  <text x="563" y="160" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1">BACK HALL</text>
+  <text x="563" y="177" text-anchor="middle" font-size="10.5">restrooms ·</text>
+  <text x="563" y="192" text-anchor="middle" font-size="10.5">back door</text>
+  <text x="14" y="200" font-size="10.5" font-weight="600" transform="rotate(-90 14 200)">FRONT DOOR (BELL)</text>
+  {''.join(stools)}
+</svg>"""
+
+
+def river_bend(names=None):
+    """Case 6: the Tamsin at the covered bridge, four fishing spots. names: {spot: name} or None (blank lines)."""
+    spots = {1: (150, 70), 2: (470, 70), 3: (470, 236), 4: (150, 236)}
+    marks = []
+    for k, (x, y) in spots.items():
+        marks.append(f'<circle cx="{x}" cy="{y}" r="16" fill="#fff" stroke="{INK}" stroke-width="1.8"/>'
+                     f'<text x="{x}" y="{y + 6}" text-anchor="middle" {SERIF} font-weight="700" font-size="16">{k}</text>')
+        ly = y - 26 if k in (1, 2) else y + 36
+        if names:
+            marks.append(f'<text x="{x}" y="{ly}" text-anchor="middle" font-size="12">{names[k]}</text>')
+        else:
+            marks.append(f'<line x1="{x - 46}" y1="{ly}" x2="{x + 46}" y2="{ly}" stroke="{INK}" stroke-width="1"/>')
+    def tree(x, y, r=13):
+        return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{TINT}" stroke="{INK}" stroke-width="1.2"/>'
+    willows = "".join(tree(x, 196) for x in (392, 414, 436))
+    alders = "".join(tree(x, 196) for x in (190, 212, 234))
+    return f"""<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="2" y="2" width="636" height="296" fill="none" stroke="{INK}" stroke-width="1.6"/>
+  <rect x="2" y="110" width="636" height="70" fill="{TINT}"/>
+  <path d="M2 110 H638 M2 180 H638" stroke="{INK}" stroke-width="1.4"/>
+  <text x="440" y="150" {SERIF} font-style="italic" font-size="14">Tamsin River</text>
+  <path d="M530 145 h52 m-8 -6 l8 6 l-8 6" stroke="{INK}" stroke-width="1.4" fill="none"/>
+  <text x="440" y="168" font-size="10.5" letter-spacing="1">FLOWS EAST</text>
+  <text x="20" y="26" font-size="11" font-weight="700" letter-spacing="2">NORTH BANK</text>
+  <text x="20" y="288" font-size="11" font-weight="700" letter-spacing="2">SOUTH BANK</text>
+  <text x="200" y="26" font-size="10.5" letter-spacing="1">UPSTREAM (WEST)</text>
+  <text x="620" y="26" text-anchor="end" font-size="10.5" letter-spacing="1">DOWNSTREAM (EAST)</text>
+  <rect x="300" y="92" width="40" height="106" fill="#fff" stroke="{INK}" stroke-width="2"/>
+  <path d="M300 92 L320 80 L340 92" fill="none" stroke="{INK}" stroke-width="1.6"/>
+  <text x="320" y="72" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1">COVERED BRIDGE</text>
+  <rect x="336" y="136" width="8" height="18" fill="{INK}"/>
+  <text x="356" y="130" font-size="10.5">downstream</text><text x="356" y="144" font-size="10.5">window</text>
+  <ellipse cx="200" cy="146" rx="20" ry="10" fill="#fff" stroke="{INK}" stroke-width="1.2"/>
+  <text x="200" y="128" text-anchor="middle" font-size="10.5">Heron Rock</text>
+  <circle cx="560" cy="84" r="20" fill="none" stroke="{INK}" stroke-width="1.6"/>
+  <path d="M560 64 V104 M540 84 H580 M546 70 L574 98 M574 70 L546 98" stroke="{INK}" stroke-width="1"/>
+  <text x="588" y="80" font-size="10.5">mill</text><text x="588" y="94" font-size="10.5">wheel</text>
+  {willows}<text x="414" y="226" text-anchor="middle" font-size="10.5">willows</text>
+  {alders}<text x="212" y="226" text-anchor="middle" font-size="10.5">alders</text>
+  {''.join(marks)}
 </svg>"""

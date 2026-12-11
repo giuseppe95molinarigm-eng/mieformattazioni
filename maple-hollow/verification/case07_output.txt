@@ -1,0 +1,15 @@
+worlds: 13824  solutions: 1
+  Ruth       chair=3  plant=yew  complaint=bee sting
+  Otis       chair=4  plant=lily  complaint=blood pressure
+  Lucinda    chair=1  plant=foxglove  complaint=flu shot
+  Fergus     chair=2  plant=monkshood  complaint=wrist
+necessity of each clue (solutions without it):
+  without 1    -> 8 solutions
+  without 2    -> 10 solutions
+  without 3    -> 8 solutions
+  without 4    -> 10 solutions
+  without 5    -> 11 solutions
+  without 6    -> 4 solutions
+  without 7    -> 7 solutions
+  without 8    -> 2 solutions
+carried the monkshood (killer): Fergus

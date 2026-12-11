@@ -1,0 +1,7 @@
+seatings consistent with the tickets: 120  solutions: 1
+  stool 1: Hank (chili), stool 3: Rosalind (tuna melt), stool 4: Earl (coffee), stool 5: Minnie (pie a la mode), stool 6: Lyle (grilled cheese)
+  without clue 1: 3 solutions
+  without clue 2: 4 solutions
+  without clue 3: 6 solutions
+  without clue 4: 2 solutions
+stool 6 (the only customer who could reach the corner booth): Lyle

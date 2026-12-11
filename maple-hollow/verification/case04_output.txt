@@ -1,0 +1,6 @@
+if Hester    went up: false statements = ['Hester', 'Ivan', 'Josephine']
+if Ivan      went up: false statements = []
+if Josephine went up: false statements = ['Josephine', 'Kenneth']
+if Kenneth   went up: false statements = ['Hester', 'Ivan', 'Josephine', 'Kenneth']
+solutions: [('Josephine', ['Josephine', 'Kenneth'])]
+without the count of liars, possible climbers: ['Hester', 'Josephine', 'Kenneth']

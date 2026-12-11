@@ -1,0 +1,15 @@
+worlds: 13824  solutions: 1
+  Agnes      time=12  business=neighbor  coat=stole
+  Mortimer   time=11  business=will  coat=tweed
+  Celeste    time=9  business=house  coat=slicker
+  Rex        time=10  business=divorce  coat=denim
+necessity of each clue (solutions without it):
+  without 1    -> 10 solutions
+  without 2    -> 8 solutions
+  without 3    -> 8 solutions
+  without 4    -> 3 solutions
+  without 5    -> 4 solutions
+  without 6    -> 9 solutions
+  without 7    -> 5 solutions
+  without 8    -> 12 solutions
+11 o'clock (killer): Mortimer

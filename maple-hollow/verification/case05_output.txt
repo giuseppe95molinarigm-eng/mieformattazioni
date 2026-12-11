@@ -1,0 +1,12 @@
+orders: 720  solutions: 1
+  Gertrude   Mushrooms  6:10
+  Augie      Pickler    6:25
+  Nora       Accordion  6:50
+  Silas      Knitting   7:05
+  Constance  Bridges    7:40
+  Felix      Udolpho    unstamped (after 7:40)
+  without clue 1: 4 solutions
+  without clue 2: 8 solutions
+  without clue 3: 8 solutions
+  without clue 4: 2 solutions
+returned the unstamped book (killer): Felix

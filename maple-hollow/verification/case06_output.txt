@@ -1,0 +1,10 @@
+placements: 24  solutions: 1
+  Abner     spot 2 (north bank, downstream)  claims to have seen the wheel  -> possible
+  Delphine  spot 4 (south bank, upstream)  claims to have seen the rock   -> possible
+  Jasper    spot 3 (south bank, downstream)  claims to have seen the window -> IMPOSSIBLE
+  Maggie    spot 1 (north bank, upstream)  claims to have seen the rock   -> possible
+  without clue 1: 2 solutions
+  without clue 2: 2 solutions
+  without clue 3: 2 solutions
+  without clue 4: 2 solutions
+the only statement impossible from its speaker's spot: Jasper
