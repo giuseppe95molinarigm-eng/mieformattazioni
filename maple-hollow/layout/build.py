@@ -13,7 +13,8 @@ import json
 import pathlib
 import subprocess
 import sys
-from parts import (ICONS, LEAF_PATH, leaves, case_header, cont_header, folio, logic_grid, timeline_svg)
+from parts import (ICONS, LEAF_PATH, leaves, case_header, cont_header, folio, logic_grid, timeline_svg,
+                   sprig, brush, sprig_pair)
 from figures import harvest_hall, inn_plan, sugarhouse_map, town_map
 
 HERE = pathlib.Path(__file__).parent
@@ -71,6 +72,9 @@ pages, roles = [], []
 
 def page(body, n, folio_text, role=None):
     verso = (n % 2 == 0)
+    body = body.replace('<div class="question">',
+                        f'<div class="question"><div class="q-label">{sprig_pair("The Question")}</div>')
+    body = body.replace('<div class="sol-head"><span class="n">', '<div class="sol-head"><span class="n plaque">')
     pages.append(f'<section class="page{" verso" if verso else ""}" data-n="{n}">{body}{folio(n, folio_text) if folio_text else ""}</section>')
     if role:
         roles.append((role[0], role[1], n))
@@ -90,11 +94,13 @@ def big_leaf():
 # ================================================================== FRONT MATTER
 page(f"""
 <div class="title-page">
-  <div class="kicker">A Tamsin Falls Casebook · Book One</div>
-  <h1><i>Murder in</i>Tamsin Falls</h1>
-  <div class="sub">50 Cozy Murder Mystery Logic Puzzles</div>
-  <div style="margin-top:26pt;width:44pt">{big_leaf().replace('class="big-leaf"', 'style="width:44pt;height:44pt"')}</div>
-  <div class="sub" style="font-size:12pt;margin-top:16pt">50 cases. One year. One hidden killer.</div>
+  <div class="banner plaque">A Tamsin Falls Casebook · Book One</div>
+  <div class="murder">Murder</div>
+  {sprig_pair("in", "sprig-line in")}
+  <div class="town">Tamsin Falls</div>
+  {brush(cls="brush title-brush")}
+  <div class="sub-plaque plaque"><span class="fifty">50</span><span class="words">Cozy Murder Mystery<br>Logic Puzzles</span></div>
+  <div class="tagline">50 cases. One year.<br><b>One hidden killer.</b></div>
   <div class="series">[Author Name]</div>
 </div>""", 1, "")
 
@@ -222,8 +228,8 @@ page("""<div style="height:100%;display:flex;align-items:center;justify-content:
 <p style="font-family:var(--display);font-style:italic;font-size:16pt;text-align:center">For W. M.,<br>who noticed everything.</p></div>""",
      8, "")
 
-page(f"""<div class="part-page">{big_leaf()}<div class="pn">Part One</div><h2>The Leaves Fall</h2>
-<div class="cases">Autumn · Cases 1–12</div></div>""", 9, "")
+page(f"""<div class="part-page"><div class="pn plaque">Part One</div><h2>The Leaves Fall</h2>
+{brush(cls="brush part-brush")}{sprig_pair("Autumn · Cases 1–12", "sprig-line cases")}{big_leaf()}</div>""", 9, "")
 
 page("""
 <div class="cont-head"><span><b>Autumn in Tamsin Falls</b></span><span>Part One</span></div>

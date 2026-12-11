@@ -95,13 +95,12 @@ def sugarhouse_map():
   <path d="{road}" fill="none" stroke="{INK}" stroke-width="6"/>
   <path d="{road}" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="7 6"/>
   <text x="300" y="86" font-size="12" font-style="italic" transform="rotate(-6 300 86)">Sugarhouse Road (dead end)</text>
-  <text x="240" y="150" font-size="12" font-weight="700">10 min by car</text>
+  <text x="296" y="154" font-size="12" font-weight="700">10 min by car</text>
   <path d="M580 98 l0 -30 l28 -20 l28 20 l0 30 z" fill="{INK}"/>
   <rect x="600" y="34" width="16" height="12" fill="{INK}"/>
-  <text x="608" y="118" text-anchor="middle" {SERIF} font-weight="700" font-size="13">Vickery</text>
-  <text x="608" y="133" text-anchor="middle" {SERIF} font-weight="700" font-size="13">Sugarhouse</text>
-  <rect x="470" y="18" width="44" height="26" fill="none" stroke="{INK}" stroke-width="1.4"/>
-  <text x="492" y="60" text-anchor="middle" font-size="11">Brandt farm</text>
+  <text x="632" y="24" text-anchor="end" {SERIF} font-weight="700" font-size="13">Vickery Sugarhouse</text>
+  <rect x="420" y="18" width="44" height="26" fill="none" stroke="{INK}" stroke-width="1.4"/>
+  <text x="442" y="60" text-anchor="middle" font-size="11">Brandt farm</text>
   <rect x="330" y="196" width="44" height="26" fill="none" stroke="{INK}" stroke-width="1.4"/>
   <text x="352" y="238" text-anchor="middle" font-size="11">Szymanski farm</text>
   <path d="M374 208 C 470 212, 540 200, 566 104" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round"/>

@@ -34,13 +34,14 @@ ICONS = {
 def case_header(num, title, season, place, dtype, diff, date_line):
     return f"""
 <div class="case-head">
-  <div class="case-no"><small>CASE</small>{num:02d}</div>
+  <div class="case-no plaque"><small>Case</small>{num:02d}</div>
   <div class="case-title">{title}</div>
   <div class="case-meta">
     <div class="type">{ICONS[dtype]} {dtype.title() if dtype != 'GRID' else 'Logic Grid'}</div>
     <div class="leaves">Difficulty {leaves(diff)}</div>
   </div>
 </div>
+{brush(cls="brush head-brush")}
 <div class="subrule"><span>{season}</span><span>{place}</span><span>{date_line}</span></div>"""
 
 
@@ -121,3 +122,35 @@ def timeline_svg(rows, start="7:30", end="10:30", width=640, row_h=34, label_w=9
         out.append(f'<line x1="{label_w}" y1="{y}" x2="{label_w + plot_w}" y2="{y}" stroke="#1c1a19" stroke-width="{1.4 if i in (0, len(rows)) else 0.75}"/>')
     out.append("</svg>")
     return "\n".join(out)
+
+
+# ------------------------------------------------------------------ cover-matched ornaments
+# The front cover uses laurel sprigs (either side of "IN"), a dry-brush stroke behind the title,
+# framed plaques with scooped corners and widely spaced roman capitals. These are their B&W versions.
+
+def sprig(flip=False, color="#1c1a19", cls="sprig"):
+    """Laurel sprig pointing right (flip=True points left). viewBox 64 x 16."""
+    parts = ['<path d="M1 8 H58" stroke="{c}" stroke-width="1.1" fill="none"/>']
+    for x in (6, 16, 26, 36, 46):
+        parts.append(f'<path d="M{x} 8 Q{x + 3} 1.5 {x + 10} 2 Q{x + 6} 5.5 {x} 8 Z" fill="{{c}}"/>')
+        parts.append(f'<path d="M{x} 8 Q{x + 3} 14.5 {x + 10} 14 Q{x + 6} 10.5 {x} 8 Z" fill="{{c}}"/>')
+    parts.append('<path d="M56 8 Q60 5 64 8 Q60 11 56 8 Z" fill="{c}"/>')
+    body = "".join(parts).replace("{c}", color)
+    tr = ' transform="scale(-1 1) translate(-64 0)"' if flip else ""
+    return f'<svg class="{cls}" viewBox="0 0 64 16" xmlns="http://www.w3.org/2000/svg"><g{tr}>{body}</g></svg>'
+
+
+def brush(color="#1c1a19", cls="brush"):
+    """Dry-brush stroke, the cover's red swash in one ink. viewBox 400 x 24, stretches to any width."""
+    return (f'<svg class="{cls}" viewBox="0 0 400 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="{color}">'
+            '<path d="M3 13 C 40 8, 110 6.5, 190 7 C 270 7.5, 330 5, 397 8 L 394 11 C 360 12, 372 13.5, 330 14.5 '
+            'C 260 16, 210 15, 150 16.5 C 90 18, 50 19.5, 8 18.5 C 4 17, 2 15, 3 13 Z"/>'
+            '<path d="M14 20.5 C 60 20, 120 18.6, 180 18.2 L 178 19.4 C 120 20.2, 70 21.6, 16 22 Z"/>'
+            '<path d="M210 5.2 C 260 4.4, 320 3.2, 380 4.4 L 376 5.4 C 320 4.8, 270 5.8, 212 6.2 Z"/>'
+            '<path d="M340 15.5 C 360 15, 380 14.2, 392 13.6 L 390 14.8 C 372 15.6, 356 16.2, 342 16.6 Z"/>'
+            '</svg>')
+
+
+def sprig_pair(text, cls="sprig-line"):
+    """Text flanked by two sprigs, as "~ IN ~" on the cover."""
+    return f'<div class="{cls}">{sprig(True)}<span>{text}</span>{sprig()}</div>'
