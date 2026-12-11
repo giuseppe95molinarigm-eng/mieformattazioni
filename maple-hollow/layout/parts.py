@@ -84,48 +84,40 @@ def logic_grid(main_label, main_items, col_cats):
     return "\n".join(h)
 
 
-def alibi_board(names, start_min, end_min, step=5, extra_rows=0):
-    cols = list(range(start_min, end_min + 1, step))
-    def lab(m):
-        return f"{m // 60}:{m % 60:02d}"
-    h = ['<table class="board"><tr><th></th>' +
-         "".join(f'<th class="time">{lab(m)}</th>' for m in cols) + "</tr>"]
-    for nm in names + [""] * extra_rows:
-        h.append(f'<tr><td class="name">{nm}</td>' +
-                 "".join(f'<td class="{"half" if m % 30 == 0 else ""}"></td>' for m in cols) + "</tr>")
-    h.append("</table>")
-    return "\n".join(h)
-
-
-def timeline_svg(rows, start="7:30", end="10:30", width=700, row_h=34, label_w=118):
+def timeline_svg(rows, start="7:30", end="10:30", width=640, row_h=34, label_w=96, label_every=15):
+    """Writable time strip. Width is in SVG units; on an 8x10 page the figure is ~6.65 in wide,
+    so 1 unit = 0.75 pt. Every label is >= 10.5 units (= 7.9 pt printed)."""
     def hm(s):
         a, b = map(int, s.split(":")); return a * 60 + b
     s, e = hm(start), hm(end)
-    plot_w = width - label_w - 16
+    plot_w = width - label_w - 14
     px = lambda m: label_w + (m - s) * plot_w / (e - s)
-    top = 26
+    top = 34
     height = top + row_h * len(rows) + 4
     out = [f'<svg viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg" font-family="Work MH, sans-serif">']
     for i, r in enumerate(rows):
         y = top + i * row_h
-        if i % 2 == 0:
-            out.append(f'<rect x="{label_w}" y="{y}" width="{plot_w}" height="{row_h}" fill="#f2f1ef"/>')
-        out.append(f'<text x="{label_w - 8}" y="{y + row_h / 2 + 4}" text-anchor="end" font-size="11" '
+        out.append(f'<text x="{label_w - 8}" y="{y + row_h / 2 + 5}" text-anchor="end" font-size="13" '
                    f'font-family="Playfair MH, serif" font-weight="700">{r}</text>')
+    # minute ticks on the axis
+    for m in range(s, e + 1):
+        x = px(m)
+        h = 4 if m % 5 else 7
+        out.append(f'<line x1="{x:.2f}" y1="{top - h}" x2="{x:.2f}" y2="{top}" stroke="#1c1a19" stroke-width="0.6"/>')
     for m in range(s, e + 1, 5):
         x = px(m)
         if m % 60 == 0:
-            sw, col = 1.4, "#1c1a19"
+            sw, col = 1.6, "#1c1a19"
         elif m % 15 == 0:
-            sw, col = 0.7, "#7d7772"
+            sw, col = 1.0, "#1c1a19"
         else:
-            sw, col = 0.35, "#b9b3ad"
-        out.append(f'<line x1="{x:.1f}" y1="{top - (8 if m % 15 == 0 else 4)}" x2="{x:.1f}" y2="{height - 4}" stroke="{col}" stroke-width="{sw}"/>')
-        if m % 15 == 0:
-            out.append(f'<text x="{x:.1f}" y="{top - 11}" text-anchor="middle" font-size="{10 if m % 60 == 0 else 8}" '
-                       f'font-weight="{700 if m % 60 == 0 else 400}">{m // 60}:{m % 60:02d}</text>')
+            sw, col = 0.7, "#8d8782"
+        out.append(f'<line x1="{x:.2f}" y1="{top}" x2="{x:.2f}" y2="{height - 4}" stroke="{col}" stroke-width="{sw}"/>')
+        if m % label_every == 0:
+            out.append(f'<text x="{x:.2f}" y="{top - 11}" text-anchor="middle" font-size="{12 if m % 60 == 0 else 10.5}" '
+                       f'font-weight="{700 if m % 60 == 0 else 500}">{m // 60}:{m % 60:02d}</text>')
     for i in range(len(rows) + 1):
         y = top + i * row_h
-        out.append(f'<line x1="{label_w}" y1="{y}" x2="{label_w + plot_w}" y2="{y}" stroke="#1c1a19" stroke-width="{1.2 if i in (0, len(rows)) else 0.5}"/>')
+        out.append(f'<line x1="{label_w}" y1="{y}" x2="{label_w + plot_w}" y2="{y}" stroke="#1c1a19" stroke-width="{1.4 if i in (0, len(rows)) else 0.75}"/>')
     out.append("</svg>")
     return "\n".join(out)
