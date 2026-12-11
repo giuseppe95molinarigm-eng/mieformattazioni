@@ -49,7 +49,7 @@ def cont_header(num, title, what):
 
 
 def folio(n, text):
-    return f'<div class="folio"><span>Murder in Maple Hollow</span><span>{text}</span><span class="num">{n}</span></div>'
+    return f'<div class="folio"><span>Murder in Tamsin Falls</span><span>{text}</span><span class="num">{n}</span></div>'
 
 
 def logic_grid(main_label, main_items, col_cats):
@@ -85,8 +85,8 @@ def logic_grid(main_label, main_items, col_cats):
 
 
 def timeline_svg(rows, start="7:30", end="10:30", width=640, row_h=34, label_w=96, label_every=15):
-    """Writable time strip. Width is in SVG units; on an 8x10 page the figure is ~6.65 in wide,
-    so 1 unit = 0.75 pt. Every label is >= 10.5 units (= 7.9 pt printed)."""
+    """Writable time strip. Width is in SVG units; on an 8.5x11 page the figure is ~7.05 in wide,
+    so 1 unit = 0.79 pt. Every label is >= 10.5 units (= 8.3 pt printed)."""
     def hm(s):
         a, b = map(int, s.split(":")); return a * 60 + b
     s, e = hm(start), hm(end)

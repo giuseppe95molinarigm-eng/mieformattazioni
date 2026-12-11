@@ -1,4 +1,4 @@
-"""Build the sample-interior proof: HTML -> PDF (8 x 10 in) with Playwright/Chromium.
+"""Build the sample-interior proof: HTML -> PDF (8.5 x 11 in) with Playwright/Chromium.
 
     python3 layout/build.py
 
@@ -18,7 +18,7 @@ from figures import harvest_hall, inn_plan, sugarhouse_map, town_map
 
 HERE = pathlib.Path(__file__).parent
 OUT_HTML = HERE / "samples.html"
-OUT_PDF = HERE.parent / "samples" / "Maple_Hollow_Sample_Cases.pdf"
+OUT_PDF = HERE.parent / "samples" / "Tamsin_Falls_Sample_Cases.pdf"
 
 # ------------------------------------------------------------------ book plan (shared with the contents page)
 CASES = [  # (no, title, type, difficulty)
@@ -32,11 +32,11 @@ CASES = [  # (no, title, type, difficulty)
     (15, "Shanty Town", "MAP", 2), (16, "All Is Calm", "GRID", 2),
     (17, "The Plow Route", "TIMELINE", 2), (18, "Room Six, Do Not Disturb", "ALIBI", 2),
     (19, "Secret Santa", "GRID", 2), (20, "Carolers at the Door", "ALIBI", 2),
-    (21, "Midnight at Town Hall", "MAP", 2), (22, "The Attic at Larkspur Lane", "WITNESS", 2),
+    (21, "Midnight at Town Hall", "MAP", 2), (22, "The Attic at Bellwether Lane", "WITNESS", 2),
     (23, "Sweeping Accusations", "GRID", 2), (24, "Frozen Assets", "ALIBI", 2),
     (25, "Six More Weeks", "WITNESS", 2), (26, "The Garden Club Map", "MAP", 3),
     (27, "Mud Season", "TIMELINE", 3), (28, "Point of Order", "GRID", 3),
-    (29, "The Bus to Carver Falls", "ALIBI", 3), (30, "Forty Clocks", "TIMELINE", 3),
+    (29, "The Bus to Carver Junction", "ALIBI", 3), (30, "Forty Clocks", "TIMELINE", 3),
     (31, "April Fools", "WITNESS", 3), (32, "The Golden Egg", "MAP", 3),
     (33, "From the Archives", "EVIDENCE", 3), (34, "The Last Boil", "TIMELINE", 3),
     (35, "The Seed Swap", "GRID", 3), (36, "Rummage Sale", "ALIBI", 3),
@@ -90,9 +90,9 @@ def big_leaf():
 # ================================================================== FRONT MATTER
 page(f"""
 <div class="title-page">
-  <div class="kicker">Maple Hollow Mysteries · Book One</div>
-  <h1><i>Murder in</i>Maple Hollow</h1>
-  <div class="sub">50 Cozy Murder Mystery Logic Puzzles for Adults</div>
+  <div class="kicker">A Tamsin Falls Casebook · Book One</div>
+  <h1><i>Murder in</i>Tamsin Falls</h1>
+  <div class="sub">50 Cozy Murder Mystery Logic Puzzles</div>
   <div style="margin-top:26pt;width:44pt">{big_leaf().replace('class="big-leaf"', 'style="width:44pt;height:44pt"')}</div>
   <div class="sub" style="font-size:12pt;margin-top:16pt">50 cases. One year. One hidden killer.</div>
   <div class="series">[Author Name]</div>
@@ -100,13 +100,13 @@ page(f"""
 
 page("""
 <div class="copyright">
-<p><b>Murder in Maple Hollow</b><br>50 Cozy Murder Mystery Logic Puzzles for Adults<br>Maple Hollow Mysteries, Book One</p>
+<p><b>Murder in Tamsin Falls</b><br>50 Cozy Murder Mystery Logic Puzzles<br>A Tamsin Falls Casebook, Book One</p>
 <p>Copyright © 2027 by [Author Name]. All rights reserved. No part of this book may be reproduced in any form without
 written permission from the publisher, except for brief quotations in reviews.</p>
-<p>This is a work of fiction. Maple Hollow, its residents and its many, many murders are products of the author’s
+<p>This is a work of fiction. Tamsin Falls, its residents and its many, many murders are products of the author’s
 imagination. Any resemblance to real people, places or casseroles is coincidental.</p>
 <p>Every case in this book has been independently checked to have exactly one solution.</p>
-<p>Published by [Publisher] · [City, State]<br>ISBN [paperback] · ISBN [ebook]<br>First edition</p>
+<p>Published by [Publisher / imprint] · [City]<br>ISBN [paperback]<br>First edition</p>
 <p>Interior set in Libre Baskerville, Playfair Display and Work Sans (SIL Open Font License) and Special Elite (Apache License 2.0).</p>
 </div>""", 2, "")
 
@@ -123,7 +123,7 @@ for _, num, name, season, a, b, divider in PARTS:
 page(f"""
 <div class="cont-head"><span><b>Contents</b></span><span>&nbsp;</span></div>
 <div class="toc" style="grid-template-columns:1fr 1fr;margin-bottom:6pt">
-<div><span class="n"></span><span>Welcome to Maple Hollow</span><span></span><span class="pg">4</span></div>
+<div><span class="n"></span><span>Welcome to Tamsin Falls</span><span></span><span class="pg">4</span></div>
 <div><span class="n"></span><span>How to Investigate</span><span></span><span class="pg">6</span></div>
 <div><span class="n"></span><span>Who’s Who</span><span></span><span class="pg">5</span></div>
 <div><span class="n"></span><span>Winnie’s Shoebox</span><span></span><span class="pg">7</span></div>
@@ -136,17 +136,17 @@ page(f"""
 """, 3, "Contents")
 
 page(f"""
-<div class="cont-head"><span><b>Welcome to Maple Hollow</b></span><span>Pop. 2,317</span></div>
-<p>Maple Hollow sits in a fold of the northern hills where the Tamsin River slows down long enough to turn an old mill
-wheel. The town has one traffic light (which nobody obeys), one diner (which everybody visits), a weekly newspaper that
+<div class="cont-head"><span><b>Welcome to Tamsin Falls</b></span><span>Pop. 2,317</span></div>
+<p>Tamsin Falls sits in a fold of the northern hills where the Tamsin River tumbles over a ledge of granite, catches its
+breath, and turns an old mill wheel. The town has one traffic light (which nobody obeys), one diner (which everybody visits), a weekly newspaper that
 prints the police log on page one, and a sugarhouse that has been boiling sap every March since before the Revolution — or
 so the Vickery family says.</p>
 <p>Your great-aunt, Winifred “Winnie” Marsh, was town clerk here for forty-one years and wrote the Gazette’s Sunday
-crossword for thirty. She died last Halloween in her armchair at 14 Larkspur Lane. Heart failure, said the certificate.</p>
+crossword for thirty. She died last Halloween in her armchair at 14 Bellwether Lane. Heart failure, said the certificate.</p>
 <p>She left you her house, her disapproving orange cat, Ledger, and a shoebox of notes labeled, in her neat clerk’s hand,
 <i>THINGS THAT DON’T ADD UP</i>. She also left you a habit — learned over twenty summers of doing her crosswords at her kitchen
 table — of noticing what doesn’t fit.</p>
-<figure style="margin-top:10pt">{town_map()}<figcaption>Maple Hollow and its surroundings (not to scale)</figcaption></figure>
+<figure style="margin-top:10pt">{town_map()}<figcaption>Tamsin Falls and its surroundings (not to scale)</figcaption></figure>
 """, 4, "Welcome")
 
 page("""
@@ -154,13 +154,13 @@ page("""
 <div class="suspects" style="font-size:9.8pt;gap:9pt 16pt">
 <div><b>Chief Hazel Dunmore</b><br>Runs a three-person police department out of the Town Hall basement. Believes in
 timetables, not hunches. Has eaten the same breakfast at Gus’s counter for eleven years and insists it means nothing.</div>
-<div><b>Officer Benny Castellanos</b><br>Her deputy. Sets his watch by the WMHR time signal every evening — in Maple Hollow,
+<div><b>Officer Benny Castellanos</b><br>Her deputy. Sets his watch by the WTFH time signal every evening — in Tamsin Falls,
 those six radio pips are practically a sacrament. Writes everything down. <i>Benny’s notes are always true.</i></div>
 <div><b>Mabel Thistlewood</b><br>Retired librarian, keeper of the town weather log, Winnie’s best friend for sixty years.
 Grows the most dangerous garden in the county and finds that funny.</div>
 <div><b>Gus Ferraro</b><br>Owner of the Copper Kettle. “A receipt is a promise.” Has strong opinions about raisins, and about
 the Chief, which he keeps to himself.</div>
-<div><b>Teddy Pruitt</b><br>Editor, reporter, photographer and delivery driver of the <i>Maple Hollow Gazette</i>. Never off the
+<div><b>Teddy Pruitt</b><br>Editor, reporter, photographer and delivery driver of the <i>Tamsin Falls Gazette</i>. Never off the
 record. Has never once lost an argument with the mayor, by her own count.</div>
 <div><b>Dr. Nathan Ashby</b><br>Town doctor and county medical examiner. Keeps a birding log timed to the minute. He signed
 Winnie’s death certificate, and it bothers him more than he lets on.</div>
@@ -168,10 +168,10 @@ Winnie’s death certificate, and it bothers him more than he lets on.</div>
 and very keen to see the Old Mill land “brought into the twenty-first century.”</div>
 <div><b>Cornelius Fairweather</b><br>Antiques dealer and Historical Society treasurer. Tells unforgivable puns. Has been
 feuding with Prudence Hale over a grandfather clock since 1994.</div>
-<div><b>Det. Lt. Roy Kessler</b><br>State Police. Drives in from Carver Falls whenever a case gets “serious,” and thinks
+<div><b>Det. Lt. Roy Kessler</b><br>State Police. Drives in from Carver Junction whenever a case gets “serious,” and thinks
 amateurs belong in book clubs.</div>
 <div><b>Ledger</b><br>Winnie’s orange tom, now yours. Disapproves of everyone equally. Will sit on whatever you are reading.</div>
-<div style="grid-column:1/-1"><b>And you</b><br>The newcomer at 14 Larkspur Lane, with a shoebox of Winnie’s notes and her
+<div style="grid-column:1/-1"><b>And you</b><br>The newcomer at 14 Bellwether Lane, with a shoebox of Winnie’s notes and her
 knack for lists.</div>
 </div>
 """, 5, "Who’s Who")
@@ -179,7 +179,7 @@ knack for lists.</div>
 page(f"""
 <div class="cont-head"><span><b>Before You Begin</b></span><span>How to investigate</span></div>
 <p>Every case in this book can be solved with the pages in front of you and a pencil. No chemistry degree, no trivia, no
-guessing what the author had in mind. If a fact matters, someone in Maple Hollow says it out loud — usually Dr. Ashby.
+guessing what the author had in mind. If a fact matters, someone in Tamsin Falls says it out loud — usually Dr. Ashby.
 And every case has been checked to have exactly one solution.</p>
 <h3 class="line">The house rules</h3>
 <ol class="clues">
@@ -226,7 +226,7 @@ page(f"""<div class="part-page">{big_leaf()}<div class="pn">Part One</div><h2>Th
 <div class="cases">Autumn · Cases 1–12</div></div>""", 9, "")
 
 page("""
-<div class="cont-head"><span><b>Autumn in Maple Hollow</b></span><span>Part One</span></div>
+<div class="cont-head"><span><b>Autumn in Tamsin Falls</b></span><span>Part One</span></div>
 <div class="scene" style="margin-top:0.6in">
 <p>September comes in gold and goes out red. You spend the first week opening Winnie’s windows and the second learning which
 of her neighbors bring casseroles and which bring questions. Ledger spends both weeks sitting on whatever you are trying
@@ -299,7 +299,7 @@ page(case_header(18, "Room Six, Do Not Disturb", "Winter · Snowbound", "Hollow 
 <div class="scene">
 <p>Bartholomew Quill could close a restaurant with a single adjective. In thirty years as the critic of <i>The Northeastern
 Table</i>, he had called one bistro “a crime scene with napkins” and described the Copper Kettle’s meatloaf as “a brick with
-a backstory.” When he checked into the Hollow Pines Inn to review its new dining room, every kitchen in Maple Hollow broke
+a backstory.” When he checked into the Hollow Pines Inn to review its new dining room, every kitchen in Tamsin Falls broke
 into a sweat.</p>
 <p>He never filed the review. At ten o’clock on Saturday night, innkeeper Prudence Hale knocked on Room 6 with his cocoa
 and found him slumped over his typewriter, a heavy brass doorstop on the rug beside him.</p>
@@ -353,7 +353,7 @@ I left at a quarter to nine.”</p>
 <div class="card wide"><div class="tag"><b>E8</b><span>Prudence Hale · depot records</span></div>
 <p>Prudence: “Mr. Arkwright came down the stairs at five to nine, just as I hung up, and went straight out.” A ticket in
 Simon’s coat was stamped at the depot at <b>9:12 p.m.</b> Stationmaster Hal Briggs chatted with him from 9:12 until the
-9:25 to Carver Falls pulled out. The depot is a 9-minute walk from the inn.</p></div>
+9:25 to Carver Junction pulled out. The depot is a 9-minute walk from the inn.</p></div>
 <div class="card"><div class="tag"><b>E9</b><span>Tobias Reed, dishwasher</span></div>
 <p>“Chef wasn’t in the kitchen from half past eight till a quarter to nine. Don’t know where he went.”</p></div>
 <div class="card"><div class="tag"><b>E10</b><span>Simon Arkwright</span></div>
@@ -401,12 +401,12 @@ he is known to have been alive?</p></div>
 page(cont_header(34, "The Last Boil", "The facts") + """
 <div class="evidence">
 <div class="card wide"><div class="tag"><b>F1</b><span>Benny’s notebook · the wall clock</span></div>
-<p class="benny">Reached sugarhouse 10:20 p.m. by my watch (set by the WMHR time signal at 6 p.m.). Wall clock reads 10:05.
-Wind-up pendulum clock, no plug — the power can’t touch it. Checked again at 11:20 by my watch: it read 11:05. Steady.</p>
+<p class="benny">Reached sugarhouse 10:20 p.m. by my watch (set by radio at 6 p.m.). Wall clock reads 10:05. Wind-up
+pendulum, no plug — power can’t touch it. At 11:20 by my watch it read 11:05.</p>
 <p>Lorraine: “That clock keeps perfect time. Just never the right time. Like Amos.”</p></div>
 <div class="card wide"><div class="tag"><b>F2</b><span>Amos’s boil ledger, Friday</span></div>
-<p>Amos drew off syrup every twenty minutes and wrote down, from the wall clock, the time he <i>began</i> each draw. A draw
-takes two minutes, and he never let anyone else do it. The county lab confirms every entry is in his own handwriting.</p>
+<p>Every twenty minutes Amos began a draw and logged the time it <i>began</i>, off the wall clock. A draw takes two
+minutes; no one else ever did one. Every entry is in his own hand.</p>
 <table class="ledger"><tr><th>Draw</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
 <tr><td>Time</td><td>7:45</td><td>8:05</td><td>8:25</td><td>8:45</td><td>9:05</td><td>9:25</td><td style="font-family:var(--serif);font-style:italic;font-size:9pt">never written</td></tr></table></div>
 <div class="card"><div class="tag"><b>F3</b><span>Mabel’s weather log</span></div>
@@ -415,10 +415,9 @@ takes two minutes, and he never let anyone else do it. The county lab confirms e
 <div class="card"><div class="tag"><b>F4</b><span>Hollow Valley Electric</span></div>
 <p class="typed">Power flicker, all of Sugarhouse Road: 9:00 p.m. exactly.</p></div>
 <div class="card wide"><div class="tag"><b>F5</b><span>The Chief’s summary</span></div>
-<p>“Fifteen minutes and out — I’ve got sap to boil,” was Amos’s rule. Each visitor came once and stayed at least ten minutes
-and at most fifteen. They came one at a time and never saw each other. No one else reached the sugarhouse that night, by
-road or by trail. <b>Travel:</b> Copper Kettle to sugarhouse, at least 10 min by car; sugarhouse to Szymanski farm, at
-least 12 min by snowmobile.</p></div>
+<p>“Fifteen minutes and out,” was Amos’s rule: each visitor came once, alone, and stayed 10 to 15 minutes; none saw
+another. No one else came, by road or trail. <b>Travel, at least:</b> Copper Kettle to sugarhouse 10 min
+by car; sugarhouse to Szymanski farm 12 min by snowmobile.</p></div>
 <div class="card"><div class="tag"><b>F6</b><span>Hollis Brandt</span></div>
 <p>“He drew off a batch right in front of me while I was talking. There wasn’t a flake of snow on the ground, coming or going.”</p></div>
 <div class="card"><div class="tag"><b>F7</b><span>June Tuttle</span></div>
@@ -429,13 +428,13 @@ least 12 min by snowmobile.</p></div>
 <p>“The snow had already stopped when I pulled up. He didn’t draw any syrup while I was there.” Pete rode straight home.</p></div>
 <div class="card"><div class="tag"><b>F10</b><span>Mrs. Szymanski</span></div>
 <p>“Pete walked in the kitchen door just as the radio played the farm-report jingle.”</p>
-<p class="benny">WMHR farm report starts 9:50 sharp.</p></div>
+<p class="benny">Farm report: 9:50 sharp.</p></div>
 <div class="card"><div class="tag"><b>F11</b><span>Copper Kettle receipt · Gus</span></div>
 <p>Coffee to go, <b>9:33 p.m.</b>, paid by Ada Moreau. Gus: “She said she was heading straight up to the sugarhouse.”</p>
 <p class="benny">Register clock agrees with my watch.</p></div>
 <div class="card wide"><div class="tag"><b>F12</b><span>Found in the sugarhouse</span></div>
-<p>Pete’s thermos (still warm) · June’s ring, on the workbench · a surveyor’s stake initialed “H.B.” · a co-op sample jar
-labeled “Grade A Amber — A.M.” · an unsigned letter to a resort developer, in Lorraine’s handwriting.</p></div>
+<p>Pete’s thermos (still warm) · June’s ring · a surveyor’s stake initialed “H.B.” · a co-op sample jar marked “A.M.” ·
+an unsigned letter to a resort developer, in Lorraine’s hand.</p></div>
 </div>
 """, P34 + 1, "Case 34 · Facts", (34, "evidence"))
 
@@ -576,7 +575,7 @@ for case, r in by_case.items():
     assert r["notes"] == r["worksheet"] + 1, f"Case {case}: notes page must follow the worksheet"
 
 html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>Murder in Maple Hollow — Interior proof</title>
+<title>Murder in Tamsin Falls — Interior proof</title>
 <link rel="stylesheet" href="book.css"></head><body>
 {''.join(pages)}
 </body></html>"""

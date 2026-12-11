@@ -1,7 +1,9 @@
-# Murder in Maple Hollow
-### 50 Cozy Murder Mystery Logic Puzzles for Adults — Documento di progetto (prima consegna)
+# Murder in Tamsin Falls
+### 50 Cozy Murder Mystery Logic Puzzles — *A Tamsin Falls Casebook · Book One* — Documento di progetto
 
-> Convenzione del documento: le note di lavoro sono in italiano; tutto ciò che finirà nel libro (testi di presentazione, schede dei personaggi, titoli, pagine dei casi) è in inglese americano. I tre casi campione impaginati sono in `samples/Maple_Hollow_Sample_Cases.pdf`; le verifiche di unicità sono in `verification/`.
+Frase di copertina: **"50 cases. One year. One hidden killer."**
+
+> Convenzione del documento: le note di lavoro sono in italiano; tutto ciò che finirà nel libro (testi di presentazione, schede dei personaggi, titoli, pagine dei casi) è in inglese americano. I tre casi campione impaginati sono in `samples/Tamsin_Falls_Sample_Cases.pdf`; le verifiche di unicità sono in `verification/`.
 
 ---
 
@@ -9,10 +11,11 @@
 
 | Voce | Decisione | Perché |
 |---|---|---|
-| Formato | 8.5 × 11 in, paperback, interno in bianco e nero, senza bleed | Formato standard dei logic-puzzle book su KDP; le griglie e le linee del tempo restano grandi e scrivibili. Il B/N mantiene basso il costo di stampa. |
-| Margini | interno 0.875 in, esterno 0.6 in, alto/basso 0.6–0.7 in | Superiori ai minimi KDP per 150–300 pagine; le griglie non finiscono nella piega. |
-| Pagine stimate | ~220–240 | 50 casi × 2–4 pagine + soluzioni (~1 pagina ciascuna) + apparati. |
-| Struttura narrativa | Un anno a Maple Hollow, in quattro stagioni + finale | La difficoltà cresce con le stagioni; il lettore vive il paese mese dopo mese. |
+| Canale | Solo librerie fisiche, tramite ShelfPublisher (niente KDP) | ShelfPublisher pubblica con il proprio marchio (Orbita Media), fornisce l'ISBN e inserisce il libro nei cataloghi dei grossisti da cui ordinano le librerie. |
+| Formato | 8.5 × 11 in (Letter), paperback, interno in bianco e nero, senza bleed | Tra i formati offerti da ShelfPublisher (A5, 5×8, 5.25×8, 6×9, 6.14×9.21, 8.5×8.5, A4, 8.5×11; l'8×10 non c'è). Massimo 400 pagine nei formati grandi. Griglie e linee del tempo restano grandi e scrivibili. |
+| Margini | interno 0.85 in, esterno 0.6 in, alto 0.6 in, basso 0.75 in | Ampi per un volume di ~280 pagine; le griglie non finiscono nella piega. Da verificare con il modello di ShelfPublisher. |
+| Pagine stimate | ~280 | 50 casi × 2–4 pagine + soluzioni (~1 pagina ciascuna) + apparati. |
+| Struttura narrativa | Un anno a Tamsin Falls, in quattro stagioni + finale | La difficoltà cresce con le stagioni; il lettore vive il paese mese dopo mese. |
 | Ruolo del lettore | "You": nipote della defunta Winifred "Winnie" Marsh, arrivato/a in paese per sistemare l'eredità | Seconda persona, genere neutro; dà un motivo per indagare e prepara il finale. |
 | Difficoltà | Da 1 a 4 foglie d'acero (finale: 5) | Icona propria del libro, non le solite lenti d'ingrandimento. |
 | Soluzioni | In fondo al libro, sezione *Case Files Closed*, una per caso, con il ragionamento passo per passo | Come richiesto; nessuna soluzione è visibile girando pagina. |
@@ -32,19 +35,19 @@
 
 ---
 
-## 1. Welcome to Maple Hollow *(testo per il libro)*
+## 1. Welcome to Tamsin Falls *(testo per il libro)*
 
-**Maple Hollow, pop. 2,317** sits in a fold of the northern hills where the Tamsin River slows down long enough to turn an old mill wheel. The town has one traffic light (which nobody obeys), one diner (which everybody visits), a weekly newspaper that prints the police log on page one, and a sugarhouse that has been boiling sap every March since before the Revolution — or so the Vickery family says.
+**Tamsin Falls, pop. 2,317** sits in a fold of the northern hills where the Tamsin River slows down long enough to turn an old mill wheel. The town has one traffic light (which nobody obeys), one diner (which everybody visits), a weekly newspaper that prints the police log on page one, and a sugarhouse that has been boiling sap every March since before the Revolution — or so the Vickery family says.
 
-Visitors come for the fall foliage, the covered bridge and the maple candy. They do not come for the murders. And yet, in the course of a single year, Maple Hollow will see more trouble than its Town Meeting minutes have recorded in a century.
+Visitors come for the fall foliage, the covered bridge and the maple candy. They do not come for the murders. And yet, in the course of a single year, Tamsin Falls will see more trouble than its Town Meeting minutes have recorded in a century.
 
-You arrived in September to settle the estate of your great-aunt, **Winifred "Winnie" Marsh**, who served as town clerk for forty-one years, wrote the Gazette's Sunday crossword, and died last Halloween in her armchair at 14 Larkspur Lane. Heart failure, said the certificate. She was eighty-one. Everyone agreed it was peaceful.
+You arrived in September to settle the estate of your great-aunt, **Winifred "Winnie" Marsh**, who served as town clerk for forty-one years, wrote the Gazette's Sunday crossword, and died last Halloween in her armchair at 14 Bellwether Lane. Heart failure, said the certificate. She was eighty-one. Everyone agreed it was peaceful.
 
 You inherited her house, her cat (a disapproving orange tom named Ledger), and a shoebox of notes labeled, in her neat clerk's hand, *THINGS THAT DON'T ADD UP*.
 
 Within a week, the police chief has asked for your help. Within a year, you may find out what Winnie meant.
 
-### Who's Who in Maple Hollow *(testo per il libro)*
+### Who's Who in Tamsin Falls *(testo per il libro)*
 
 **Chief Hazel Dunmore** — 61. Twenty years with the state police before she came home to run a three-person department out of the Town Hall basement. Dry as November, does the crossword in ink, and drives a Buick older than her deputy. She doesn't believe in hunches; she believes in timetables. She brings you the cases because, as she puts it, "Winnie trained you without either of you noticing."
 
@@ -54,15 +57,15 @@ Within a week, the police chief has asked for your help. Within a year, you may 
 
 **Gus Ferraro** — 55. Owner of the Copper Kettle Diner on the Green. Sets his register clock by the radio every morning ("A receipt is a promise"), serves the best pie in the county, and hears every secret in town between the counter and the coffee urn. Has strong opinions about raisins.
 
-**Theodora "Teddy" Pruitt** — 44. Editor, publisher, reporter, photographer and delivery driver of the *Maple Hollow Gazette*. Keeps every issue since 1891 in the back room. Thrives on scoops, feuds with the mayor, and is never, ever off the record.
+**Theodora "Teddy" Pruitt** — 44. Editor, publisher, reporter, photographer and delivery driver of the *Tamsin Falls Gazette*. Keeps every issue since 1891 in the back room. Thrives on scoops, feuds with the mayor, and is never, ever off the record.
 
 **Dr. Nathan Ashby** — 50. Town doctor and county medical examiner. A birdwatcher with a gift for explaining science in one sentence — which is useful, because in this book every scientific fact you need is stated on the page, usually by him.
 
-**Mayor Lorraine Vickery** — 58. Third-generation Vickery, heir to the Vickery Sugarhouse and the Vickery wing of Town Hall. Ambitious, polished, and allergic to bad press. Her ongoing war with Teddy Pruitt is Maple Hollow's favorite spectator sport.
+**Mayor Lorraine Vickery** — 58. Third-generation Vickery, heir to the Vickery Sugarhouse and the Vickery wing of Town Hall. Ambitious, polished, and allergic to bad press. Her ongoing war with Teddy Pruitt is Tamsin Falls's favorite spectator sport.
 
 **Cornelius Fairweather** — 66. Proprietor of Fairweather Antiques & Curiosities and treasurer of the Historical Society. Silver-haired, generous, quick with a story and a cup of tea. Helps the investigation more than once. Knows the value of everything.
 
-*And you* — the newcomer at 14 Larkspur Lane, with a shoebox of Winnie's notes and a talent you didn't know you had.
+*And you* — the newcomer at 14 Bellwether Lane, with a shoebox of Winnie's notes and a talent you didn't know you had.
 
 > **Nota d'autore (non per il libro).** Cornelius Fairweather è l'assassino di Winnie (vedi §3). Nei 49 casi precedenti compare sempre come figura utile e simpatica, mai come colpevole, così il finale sorprende ma resta onesto: ogni indizio contro di lui è stampato nei casi indicati.
 
@@ -72,7 +75,7 @@ Within a week, the police chief has asked for your help. Within a year, you may 
 |---|---|---|
 | **The Town Green & Founders' Gazebo** | The heart of town, ringed by maples; host of the Harvest Fair, the Easter egg hunt and the Fourth of July. | Posizioni di persone in uno spazio aperto, impronte nella neve, eventi pubblici. |
 | **Town Hall** | White clapboard, a bell tower, a basement police station and a vault of land records Winnie guarded for forty years. | Atti e firme, riunioni, blackout, cronologie di una seduta. |
-| **Maple Hollow Public Library** | Granite steps, a card catalog nobody dares remove, and Mabel's weather station on the roof. | Prestiti e date (cronologie), registri, griglie di lettori; il diario meteo come orologio "certificato". |
+| **Tamsin Falls Public Library** | Granite steps, a card catalog nobody dares remove, and Mabel's weather station on the roof. | Prestiti e date (cronologie), registri, griglie di lettori; il diario meteo come orologio "certificato". |
 | **The Copper Kettle Diner** | Twelve stools, six booths, one coffee urn and a register whose receipts are as good as a sworn statement. | Scontrini come alibi, sedute al bancone (posizioni), testimoni. |
 | **Hollow Pines Inn** | A rambling 1880s inn with creaking stairs, a dining room with a chiming clock, and thin walls. | Alibi incrociati, planimetrie, stanza chiusa. |
 | **Harvest Hall** | The old Grange hall: pie contests, square dances, the Christmas pageant, Town Meeting. | Griglie (concorsi, banchetti), eventi affollati. |
@@ -82,8 +85,8 @@ Within a week, the police chief has asked for your help. Within a year, you may 
 | **Fairweather Antiques & Curiosities** | Forty clocks, none showing the same time; a ledger for every sale since 1979. | Orologi sfasati, registri di vendita, oggetti scomparsi. |
 | **The Gazette Office** | A clattering press and a back room holding every issue since 1891. | Archivio come fonte di prove datate, cronologie di stampa. |
 | **Ashby Clinic** | A two-room practice with a waiting room full of gossip. | Veleni spiegati sulla pagina, griglie di pazienti/appuntamenti. |
-| **Maple Hollow Depot** | One platform, two trains each evening to Carver Falls, and a stationmaster who stamps every ticket. | Biglietti timbrati come alibi, orari dei treni. |
-| **14 Larkspur Lane (Marsh House)** | Winnie's house — and now yours. Creaky attic, a pantry of tea tins, a cat named Ledger. | Il filo rosso: diario, soffitta, il finale. |
+| **Tamsin Falls Depot** | One platform, two trains each evening to Carver Junction, and a stationmaster who stamps every ticket. | Biglietti timbrati come alibi, orari dei treni. |
+| **14 Bellwether Lane (Marsh House)** | Winnie's house — and now yours. Creaky attic, a pantry of tea tins, a cat named Ledger. | Il filo rosso: diario, soffitta, il finale. |
 
 ---
 
@@ -127,9 +130,9 @@ In 43 casi c'è un omicidio da risolvere; nei 6 casi "satellite" (marcati *sat.*
 | 19 | **The Plow Route** | Il conducente dello spazzaneve trova un'auto nel fosso con un morto dentro: il giro di sgombero dimostra quando è stata spinta fuori strada. | TIMELINE | 🍁🍁 | |
 | 20 | **Carolers at the Door** | Il coro natalizio va di casa in casa e un padrone di casa viene trovato morto: chi si è staccato dal gruppo, e quando? | ALIBI | 🍁🍁 | |
 | 21 | **Midnight at Town Hall** | A Capodanno le luci si spengono durante il conto alla rovescia; quando si riaccendono, il tesoriere è morto. Chi era dove? | MAP | 🍁🍁 | |
-| 22 | **The Attic at Larkspur Lane** | Nella tua soffitta c'è un intruso morto; dei suoi tre complici, uno solo dice la verità. In un cassetto trovi una pagina del diario di Winnie. | WITNESS | 🍁🍁 | ◆ |
+| 22 | **The Attic at Bellwether Lane** | Nella tua soffitta c'è un intruso morto; dei suoi tre complici, uno solo dice la verità. In un cassetto trovi una pagina del diario di Winnie. | WITNESS | 🍁🍁 | ◆ |
 | 23 | **Sweeping Accusations** | Al torneo di curling un giocatore crolla dopo il brindisi: quattro squadre, quattro thermos, quattro turni di lancio. | GRID | 🍁🍁 | |
-| 24 | **Frozen Assets** | Il direttore della Maple Hollow Savings viene trovato nel caveau: il registro delle chiavi e cinque alibi raccontano versioni diverse. | ALIBI | 🍁🍁 | |
+| 24 | **Frozen Assets** | Il direttore della Tamsin Falls Savings viene trovato nel caveau: il registro delle chiavi e cinque alibi raccontano versioni diverse. | ALIBI | 🍁🍁 | |
 | 25 | **Six More Weeks** | Alla cerimonia della marmotta il guardiano dell'animale muore; dei quattro testimoni, due mentono e due no. | WITNESS | 🍁🍁 | |
 
 ### Part Three — Sugaring Season: *Mud & Maple* (casi 26–37)
@@ -139,7 +142,7 @@ In 43 casi c'è un omicidio da risolvere; nei 6 casi "satellite" (marcati *sat.*
 | 26 | **The Garden Club Map** | La presidente del Garden Club è avvelenata con una pianta del suo stesso club: la mappa dei giardini mostra chi coltiva cosa. | MAP | 🍁🍁🍁 | ◆ |
 | 27 | **Mud Season** | Un'auto impantanata, un uomo morto a un chilometro di distanza e quattro serie di tracce di pneumatici nel fango di aprile. | TIMELINE | 🍁🍁🍁 | |
 | 28 | **Point of Order** | Il moderatore dell'assemblea cittadina muore durante il voto per alzata di mano; il conteggio dei voti rivela chi ha lasciato la sala. | GRID | 🍁🍁🍁 | |
-| 29 | **The Bus to Carver Falls** | Un passeggero muore sulla gita in pullman della biblioteca: i fogli firme delle gite (anche quelle passate) incastrano chi ha mentito sull'orario di risalita. | ALIBI | 🍁🍁🍁 | ◆ |
+| 29 | **The Bus to Carver Junction** | Un passeggero muore sulla gita in pullman della biblioteca: i fogli firme delle gite (anche quelle passate) incastrano chi ha mentito sull'orario di risalita. | ALIBI | 🍁🍁🍁 | ◆ |
 | 30 | **Forty Clocks** | Un cliente muore nel negozio di Fairweather, dove non ci sono due orologi che segnano la stessa ora; Cornelius ti aiuta a sincronizzarli. | TIMELINE | 🍁🍁🍁 | |
 | 31 | **April Fools** | Una guerra di scherzi tra vicini finisce con un morto; ogni sospettato fa tre affermazioni, e solo il colpevole ne dice due false. | WITNESS | 🍁🍁🍁 | |
 | 32 | **The Egg Hunt** | Un uovo di cioccolato avvelenato alla caccia di Pasqua: la mappa del Green e l'ordine di raccolta dicono chi l'ha nascosto. | MAP | 🍁🍁🍁 | |
@@ -189,11 +192,11 @@ In 43 casi c'è un omicidio da risolvere; nei 6 casi "satellite" (marcati *sat.*
 | 18 *Room Six* ⭑ | Prudence: il 30 ottobre Winnie disdisse il solito pranzo del giovedì perché "un signore veniva a valutarle i mobili". | **Occasione.** Un visitore il 30 ottobre, che si qualifica come perito. |
 | 22 *The Attic* | Il diario di Winnie, 30 ottobre: "Halos — yellow — around every lamp tonight. Call Dr. A. in the morning." E inoltre: "The 1789 paper glows. It shouldn't." | **Sintomo** (con il 7) e **primo accenno al movente** (con il 38). |
 | 26 *The Garden Club Map* | La digitale cresce solo in tre giardini: Thistlewood, Vickery, Fairweather. | **Mezzo.** Restringe i sospettati a tre. |
-| 29 *The Bus to Carver Falls* | Il foglio firme della gita del 30 ottobre scorso: Mabel è partita alle 7 ed è rientrata alle 22. | **Esclude Mabel.** |
+| 29 *The Bus to Carver Junction* | Il foglio firme della gita del 30 ottobre scorso: Mabel è partita alle 7 ed è rientrata alle 22. | **Esclude Mabel.** |
 | 33 *From the Archives* | Ritaglio della Gazette: la sindaca Vickery è al convegno statale dei sindaci dal 27 ottobre al 1° novembre. | **Esclude Lorraine.** |
 | 38 *Under the Black Light* | Il dottor Ashby: "La carta fatta prima del 1950 non si illumina sotto la luce UV". La Carta del 1789, venduta da Fairweather Antiques, si illumina. | **Movente:** la carta è falsa. |
 | 41 *Dead Letter Office* | La lettera mai spedita di Winnie alla Historical Society: "I will speak to the seller myself on Thursday the 30th." | **Movente + data**, collegati. |
-| 45 *The Ledger* | Il registro di Fairweather: "Oct. 28 — bought: blue tole tea tin, Victorian, item #212" e "Oct. 30 — appraisal, Marsh, 14 Larkspur Ln." | **La sostituzione della latta** e la conferma della visita. |
+| 45 *The Ledger* | Il registro di Fairweather: "Oct. 28 — bought: blue tole tea tin, Victorian, item #212" e "Oct. 30 — appraisal, Marsh, 14 Bellwether Ln." | **La sostituzione della latta** e la conferma della visita. |
 | 47 *The Old Mill Claim* | Il terreno del mulino vale 2 milioni di dollari, e la rivendicazione di Fairweather si regge solo sulla clausola della Carta del 1789. | **Movente economico.** |
 
 **Prova nuova, presente solo nel caso 50:** nella dispensa di Marsh House la latta blu ha sul fondo, a penna, il numero d'inventario "#212". Senza il caso 45 il numero non dice niente.

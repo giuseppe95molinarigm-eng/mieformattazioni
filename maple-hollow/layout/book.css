@@ -1,5 +1,5 @@
-/* Murder in Maple Hollow — interior styles
-   Trim 8 x 10 in, black & white, no bleed. Static font instances only (no Type 3 in the PDF).
+/* Murder in Tamsin Falls — interior styles
+   Trim 8.5 x 11 in, black & white, no bleed. Static font instances only (no Type 3 in the PDF).
    Minimum printed size for any text, labels included: 7.5 pt. Minimum gray: #8d8782 lines, #dcdad6 fills. */
 @font-face { font-family: "Baskerville MH"; src: url("fonts/static/LibreBaskerville-400.ttf"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Baskerville MH"; src: url("fonts/static/LibreBaskerville-700.ttf"); font-weight: 700; font-style: normal; }
@@ -25,11 +25,11 @@
   --display: "Playfair MH", Georgia, serif;
   --sans: "Work MH", Helvetica, sans-serif;
   --type: "Typewriter MH", "Courier New", monospace;
-  --pw: 8in; --ph: 10in;
-  --gut: 0.8in; --out: 0.55in; --top: 0.55in; --bot: 0.72in;
+  --pw: 8.5in; --ph: 11in;
+  --gut: 0.85in; --out: 0.6in; --top: 0.6in; --bot: 0.75in;
 }
 
-@page { size: 8in 10in; margin: 0; }
+@page { size: 8.5in 11in; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #cfccc8; }
 /* Libre Baskerville has a very large x-height: 10.5 pt here reads like 11.5–12 pt in a classic book face. */

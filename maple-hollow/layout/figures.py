@@ -122,6 +122,8 @@ def town_map():
   <path d="{river}" fill="none" stroke="{TINT}" stroke-width="16"/>
   <path d="{river}" fill="none" stroke="{INK}" stroke-width="0.9" stroke-dasharray="5 5"/>
   <text x="198" y="372" {SERIF} font-style="italic" font-size="14" transform="rotate(-22 198 372)">Tamsin River</text>
+  <path d="M486 180 l14 10 M480 188 l14 10 M492 172 l14 10" stroke="{INK}" stroke-width="1.6"/>
+  <text x="474" y="160" text-anchor="end" {SERIF} font-style="italic" font-size="13">the Falls</text>
   <path d="M16 200 H 470" stroke="{INK}" stroke-width="4"/>
   <text x="24" y="190" font-size="11" letter-spacing="2" font-weight="600">MAIN STREET</text>
   <rect x="226" y="118" width="124" height="72" fill="{TINT}" stroke="{INK}" stroke-width="1"/>
@@ -130,26 +132,26 @@ def town_map():
   <text x="288" y="184" text-anchor="middle" font-size="10.5">Founders’ Gazebo</text>
   {place(208, 112, "Town Hall", "end")}
   {place(368, 112, "Public Library")}
-  {place(368, 182, "Copper Kettle Diner")}
-  {place(208, 182, "Gazette Office", "end")}
+  {place(368, 182, "Copper Kettle")}
+  {place(208, 160, "Gazette Office", "end")}
   {place(130, 226, "Fairweather Antiques")}
   {place(296, 226, "Ashby Clinic")}
   {place(368, 248, "Harvest Hall", "end")}
   <rect x="438" y="214" width="40" height="20" fill="#fff" stroke="{INK}" stroke-width="1.6" transform="rotate(-38 458 224)"/>
-  <text x="492" y="246" font-size="12">Covered Bridge</text>
-  <text x="492" y="261" font-size="12">&amp; Old Mill</text>
+  <text x="492" y="270" font-size="12">Covered Bridge</text>
+  <text x="492" y="285" font-size="12">&amp; Old Mill</text>
   <path d="M16 62 H 450" stroke="{INK}" stroke-width="1.2"/>
   <path d="M16 62 H 450" stroke="{INK}" stroke-width="6" stroke-dasharray="1 9"/>
-  <text x="40" y="50" font-size="11" letter-spacing="2" font-weight="600">RAILROAD TO CARVER FALLS</text>
+  <text x="40" y="50" font-size="11" letter-spacing="2" font-weight="600">RAILROAD TO CARVER JUNCTION</text>
   {place(160, 80, "Depot")}
-  {place(452, 146, "Hollow Pines Inn", "end")}
+  {place(300, 90, "Hollow Pines Inn")}
   <path d="M104 200 V 350" stroke="{INK}" stroke-width="2.2"/>
-  <text x="96" y="330" font-size="10.5" letter-spacing="1.5" font-weight="600" transform="rotate(-90 96 330)">LARKSPUR LANE</text>
+  <text x="96" y="330" font-size="10.5" letter-spacing="1.5" font-weight="600" transform="rotate(-90 96 330)">BELLWETHER LANE</text>
   <path d="M114 282 l12 -10 l12 10 v14 h-24 z" fill="{INK}"/>
   <text x="146" y="286" font-size="12" font-weight="700">No. 14 — Marsh House</text>
   <text x="146" y="301" font-size="11" font-style="italic">(yours now)</text>
   <path d="M470 200 C 540 206, 590 236, 620 300" fill="none" stroke="{INK}" stroke-width="2.6" stroke-dasharray="8 4"/>
-  <text x="556" y="226" font-size="10.5" letter-spacing="1" font-weight="600" transform="rotate(32 556 226)">SUGARHOUSE RD</text>
+  <text x="522" y="196" font-size="10.5" letter-spacing="1" font-weight="600" transform="rotate(27 522 196)">SUGARHOUSE RD</text>
   <path d="M606 330 l12 -14 l12 14 v12 h-24 z" fill="{INK}"/>
   <text x="598" y="376" text-anchor="end" font-size="12">Vickery Sugarhouse</text>
   <path d="M36 356 l6 -18 l6 18 l-6 -5 z" fill="{INK}"/><text x="42" y="372" text-anchor="middle" font-size="11">N</text>
