@@ -1,0 +1,5 @@
+  Benny  delay 0.5s -> 550 ft   (naive first-flash pairing: 0.5s)
+  Gus    delay 2.0s -> 2200 ft   (naive first-flash pairing: 2.0s)
+  Teddy  delay 4.0s -> 4400 ft   (naive first-flash pairing: 1.0s)
+shot positions consistent with all three cracks: [(3850, 20.0)]
+shooter: ['Reggie'] | nearest blanket to the victim (trap): Celeste

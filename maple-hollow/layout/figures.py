@@ -554,3 +554,25 @@ def ball_field():
   <line x1="470" y1="313" x2="{T[0]}" y2="{T[1]}" stroke="{INK}" stroke-width="1.6" stroke-dasharray="7 4"/>
   <text x="18" y="350" font-size="10.5">- - -  Benny’s string: from the coach’s seat, out through the gap</text>
 </svg>"""
+
+
+def lake_walk():
+    """Case 39: the Lake Walk, straight along the shore from the boat launch (barge just off it) to the point."""
+    x = lambda ft: 40 + ft * 560 / 5500
+    ticks = "".join(f'<line x1="{x(f):.1f}" y1="96" x2="{x(f):.1f}" y2="104" stroke="{INK}" stroke-width="1"/>'
+                    f'<text x="{x(f):.1f}" y="118" text-anchor="middle" font-size="9.5">{f:,}</text>' for f in range(0, 5501, 550))
+    bl = {"Orrin": 1650, "Dwight": 2750, "Celeste": 3300, "Reggie": 3850, "Mavis": 4950}
+    blankets = "".join(f'<rect x="{x(f) - 9:.1f}" y="70" width="18" height="12" fill="{TINT}" stroke="{INK}" stroke-width="1.2"/>'
+                       f'<text x="{x(f):.1f}" y="62" text-anchor="middle" font-size="10.5" font-weight="700">{n}</text>' for n, f in bl.items())
+    v = x(3520)
+    return f"""<svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <path d="M10 30 Q 200 18 330 26 T 630 22" fill="none" stroke="{INK}" stroke-width="0.8" stroke-dasharray="2 3"/>
+  <text x="630" y="14" text-anchor="end" font-size="10" font-style="italic">Lake Tamsin</text>
+  <rect x="{x(0) - 16:.1f}" y="30" width="32" height="12" fill="{INK}"/><text x="{x(0) + 22:.1f}" y="40" font-size="10.5" font-weight="700">barge</text>
+  <line x1="{x(0):.1f}" y1="100" x2="{x(5500):.1f}" y2="100" stroke="{INK}" stroke-width="2.4"/>
+  {ticks}{blankets}
+  <path d="M{v - 5:.1f} 83 l10 10 m0 -10 l-10 10" stroke="{INK}" stroke-width="2"/>
+  <text x="{v:.1f}" y="140" text-anchor="middle" font-size="10" font-style="italic">Ned (3,520 ft)</text>
+  <line x1="{v:.1f}" y1="125" x2="{v:.1f}" y2="96" stroke="{INK}" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <text x="{x(0) - 4:.1f}" y="140" font-size="9.5" font-style="italic">boat launch · feet along the Walk</text>
+</svg>"""
