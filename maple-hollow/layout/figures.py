@@ -642,3 +642,19 @@ def parlor_map():
   <text x="40" y="200" font-size="10">▮ high bench backs,</text><text x="40" y="214" font-size="10">shoulder height</text>
   <text x="40" y="232" font-size="10">✕ Mr. Whitby, on 2E</text>
 </svg>"""
+
+
+def rail_ticket():
+    """Case 47: Wade Conroy's ticket, front, actual size-ish: printed stub, the stationmaster's date stamp, one punched hole."""
+    return f"""<svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="6" y="6" width="308" height="118" rx="6" fill="#fff" stroke="{INK}" stroke-width="1.8"/>
+  <line x1="236" y1="6" x2="236" y2="124" stroke="{INK}" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="20" y="30" font-size="10.5" font-weight="700" letter-spacing="1">TAMSIN VALLEY RAIL</text>
+  <text x="20" y="50" font-size="13" font-family="Playfair MH, serif" font-weight="700">Tamsin Falls → Carver Junction</text>
+  <text x="20" y="68" font-size="10">One way · any evening train this date · Adult</text>
+  <g transform="rotate(-8 120 98)"><rect x="40" y="80" width="150" height="32" rx="4" fill="none" stroke="#6b6560" stroke-width="1.6"/>
+  <text x="115" y="94" text-anchor="middle" font-size="9" fill="#6b6560" letter-spacing="1">TAMSIN FALLS DEPOT</text>
+  <text x="115" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#6b6560">AUG 28 · 5:38 PM</text></g>
+  <path d="M275 50 a20 20 0 1 0 0 34 a15 15 0 1 1 0 -34 z" fill="{INK}"/>
+  <text x="275" y="110" text-anchor="middle" font-size="9">conductor</text>
+</svg>"""

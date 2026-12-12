@@ -1,0 +1,9 @@
+  Wade Conroy            ticket stamped 5:38, punched with a crescent
+                         -> covers 6:02-6:30? NO
+  Simone Archambault     Hollow Pines dining-room log: seated 6:00, paid 7:30; the waiter never saw her leave
+                         -> covers 6:02-6:30? yes
+  Gloria Delacorte       phone company: her Carver Junction landline, call 6:05-6:40; the mill is 25 minutes away
+                         -> covers 6:02-6:30? yes
+  Cornelius Fairweather  on the Grange stage as seller, 5:30-7:00, in front of ninety people
+                         -> covers 6:02-6:30? yes
+alibi that fails: ['Wade Conroy'] | trusting the 5:38 stamp, Wade would be on the 5:40 (in Carver Junction by 6:05) and everyone is cleared
