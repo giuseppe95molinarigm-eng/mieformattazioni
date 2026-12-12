@@ -1,0 +1,6 @@
+death (cuckoo stopped at 3:47): 3:35
+  Gideon   left at 8:29 by the barber's    -> really 3:31
+  Tabitha  left at 3:48 by the banjo       -> really 3:28
+  Dexter   left at 3:41 by the ship's      -> really 3:38  (still in the shop at the time of death)
+  Prudence left at 3:27 by the grandfather -> really 3:32
+killer: ['Dexter'] | reading every clock at face value: ['Tabitha']
