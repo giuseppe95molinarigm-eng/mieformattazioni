@@ -1,0 +1,5 @@
+  Ford     claims Press Association dinner, Concord        -> clipping: postponed from Tuesday to next Tuesday the 29th (ice storm)    -> alibi FALSE
+  Delbert  claims county basketball final, high school     -> clipping: played Tuesday night, moved from Monday by the ice storm       -> alibi holds
+  Petra    claims film premiere, Carver Junction Cinema    -> clipping: opened Tuesday night; photo of the line shows Petra Lomax      -> alibi holds
+  Lorraine claims State Mayors' spring session, Concord    -> clipping: Mayor Vickery addressed the session Tuesday evening            -> alibi holds
+false alibi: ['Ford'] | trusting the printed schedules instead: ['Delbert']
