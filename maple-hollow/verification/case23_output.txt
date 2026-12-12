@@ -1,0 +1,15 @@
+worlds: 14400  solutions: 1
+  Ingrid     sheet=A  drink=cocoa
+  Buck       sheet=B  drink=coffee
+  Nell       sheet=C  drink=tea
+  Ozzie      sheet=D  drink=broth
+  Florence   sheet=E  drink=cider
+necessity of each clue (solutions without it):
+  without 1    -> 10 solutions
+  without 2    -> 16 solutions
+  without 3    -> 18 solutions
+  without 4    -> 82 solutions
+  without 5    -> 10 solutions
+  without 6    -> 5 solutions
+  without 7    -> 26 solutions
+sheet E: Florence | cider: Florence
