@@ -1,0 +1,7 @@
+Gloria  Voss house->Pruitt: free 6, needs 12; Pruitt->Whitcomb: free 14, needs 24; Whitcomb->Ostrowski: free 14, needs 26; Ostrowski->church: free 21, needs 23
+Wilbur  Voss house->Abernathy: free 16, needs 15; Abernathy->Whitcomb: free 4, needs 27; Whitcomb->Kearns: free 4, needs 28; Kearns->Ostrowski: free 4, needs 24; Ostrowski->Thorne: free 4, needs 21; Thorne->church: free 11, needs 22
+Henny   Voss house->Kearns: free 36, needs 16; Kearns->Thorne: free 14, needs 23; Thorne->church: free 11, needs 22
+Lucy    Voss house->Pruitt: free 6, needs 12; Pruitt->Abernathy: free 4, needs 21; Abernathy->Ostrowski: free 24, needs 23 OK; Ostrowski->church: free 21, needs 23
+Jonah   Voss house->Abernathy: free 16, needs 15; Abernathy->Kearns: free 14, needs 25; Kearns->Thorne: free 14, needs 23; Thorne->church: free 11, needs 22
+could have done it: ['Lucy']
+fewest solos (the naive suspect): Henny 2

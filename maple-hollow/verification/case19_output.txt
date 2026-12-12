@@ -1,0 +1,16 @@
+worlds: 14400  solutions: 1
+  Lorraine   to=Pearl  gift=mittens
+  Doris      to=Theo  gift=snow globe
+  Marvin     to=Lorraine  gift=music box
+  Pearl      to=Doris  gift=fruitcake
+  Theo       to=Marvin  gift=maple candy
+necessity of each clue (solutions without it):
+  without rule -> 4 solutions
+  without 1    -> 3 solutions
+  without 2    -> 8 solutions
+  without 3    -> 7 solutions
+  without 4    -> 7 solutions
+  without 5    -> 8 solutions
+  without 6    -> 7 solutions
+  without 7    -> 4 solutions
+the music box was given by: Marvin to Lorraine
