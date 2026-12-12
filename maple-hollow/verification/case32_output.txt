@@ -1,0 +1,9 @@
+  Ada     Church->Kettle in 6 min = 300 yd: Chu-Ket
+  Ada     Kettle->Town Hall in 5 min = 250 yd: Ket-Mem-Tow
+  Barton  Library->Town Hall in 4 min = 200 yd: Lib-Tow
+  Barton  Town Hall->Kettle in 5 min = 250 yd: Tow-Mem-Ket
+  Coral   Church->Bandstand in 4 min = 200 yd: Chu-Ban
+  Coral   Bandstand->Kettle in 4 min = 200 yd: Ban-Ket
+  Dewey   Library->Memorial in 5 min = 250 yd: Lib-Ban-Mem *
+  Dewey   Memorial->Elm in 5 min = 250 yd: Mem-Ket-Elm
+* = passes the golden egg's bench. Hunters who must have passed it: ['Dewey']

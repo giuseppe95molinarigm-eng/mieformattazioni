@@ -503,3 +503,30 @@ def garden_club_map():
   <text x="30" y="172" font-size="11">← WEST</text><text x="610" y="172" text-anchor="end" font-size="11">EAST →</text>
   {''.join(out)}
 </svg>"""
+
+
+def green_paths():
+    """Case 32: the roped paths of the Green for the egg hunt (not to scale; lengths in yards)."""
+    N = {"Church": (90, 50), "Kettle": (540, 50), "Library": (90, 200), "Bandstand": (270, 150),
+         "Memorial": (430, 175), "Town Hall": (300, 305), "Elm": (590, 255)}
+    E = [("Church", "Library", 150), ("Church", "Bandstand", 200), ("Library", "Bandstand", 100), ("Library", "Town Hall", 200),
+         ("Bandstand", "Memorial", 150), ("Bandstand", "Kettle", 200), ("Kettle", "Memorial", 100), ("Memorial", "Town Hall", 150),
+         ("Kettle", "Elm", 150), ("Elm", "Town Hall", 250), ("Church", "Kettle", 300)]
+    out = []
+    for a, b, d in E:
+        (x1, y1), (x2, y2) = N[a], N[b]
+        out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="2.2"/>')
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        if {a, b} == {"Bandstand", "Memorial"}:
+            out.append(f'<rect x="{mx - 16}" y="{my + 6}" width="32" height="7" fill="{INK}"/>'
+                       f'<ellipse cx="{mx}" cy="{my - 4}" rx="7" ry="9" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>'
+                       f'<text x="{mx}" y="{my + 28}" text-anchor="middle" font-size="10.5">bench · golden egg</text>')
+            my -= 22
+        out.append(f'<rect x="{mx - 18}" y="{my - 9}" width="36" height="16" rx="3" fill="#fff"/>'
+                   f'<text x="{mx}" y="{my + 3}" text-anchor="middle" font-size="11" font-weight="700">{d}</text>')
+    for n, (x, y) in N.items():
+        out.append(f'<circle cx="{x}" cy="{y}" r="8" fill="{INK}"/>')
+        ty = y - 14 if n in ("Church", "Kettle", "Bandstand") else y + 24
+        tx = x - 34 if n == "Bandstand" else x + 30 if n == "Memorial" else x
+        out.append(f'<text x="{tx}" y="{ty}" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.5">{n.upper()}</text>')
+    return f'<svg viewBox="0 0 640 335" xmlns="http://www.w3.org/2000/svg" {FONT}>{"".join(out)}</svg>'
