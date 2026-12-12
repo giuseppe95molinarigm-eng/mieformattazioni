@@ -1,0 +1,8 @@
+exactly 0 true -> impossible
+exactly 1 true -> impossible
+exactly 2 true -> killer Eustace (true: Carl, Flo)
+exactly 3 true -> killer Bea (true: Carl, Dolly, Gil); killer Dolly (true: Bea, Flo, Gil); killer Flo (true: Carl, Dolly, Gil); killer Gil (true: Carl, Flo, Gil)
+exactly 4 true -> killer Carl (true: Bea, Eustace, Flo, Gil)
+exactly 5 true -> impossible
+exactly 6 true -> impossible
+killer: Eustace
