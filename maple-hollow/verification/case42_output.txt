@@ -1,0 +1,21 @@
+solutions: 1
+  Hattie  time=1:30  pen=3  animal=goat  ribbon=blue
+  Clyde   time=2:30  pen=1  animal=pig  ribbon=red
+  Nell    time=3:00  pen=5  animal=cow  ribbon=champion
+  Amos    time=1:00  pen=2  animal=sheep  ribbon=white
+  Ruthie  time=2:00  pen=4  animal=rabbit  ribbon=yellow
+necessity of each clue:
+  without 1   -> 4 solutions
+  without 2   -> 38 solutions
+  without 3   -> 34 solutions
+  without 4   -> 19 solutions
+  without 5   -> 78 solutions
+  without 6   -> 16 solutions
+  without 7   -> 71 solutions
+  without 8   -> 61 solutions
+  without 9   -> 13 solutions
+  without 10  -> 85 solutions
+  without 11  -> 3 solutions
+  without 12  -> 78 solutions
+  without 13  -> 20 solutions
+judged at 2:30 (the killer): Clyde
