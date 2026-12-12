@@ -1,0 +1,7 @@
+  Red Fox  at 2:47 on D->F: (8.00,5.00)    361 yd from the crib
+  Wren     at 2:47 on D->F: (6.00,8.00)      0 yd from the crib
+  Loon     at 2:47 on D->F: (7.00,6.50)    180 yd from the crib
+           (naive 'halfway along D->F' puts Loon at the crib)
+  Heron    at 2:47 on B->C: (5.50,8.00)     50 yd from the crib
+  Petrel   at 2:47 on B->C: (5.20,8.00)     80 yd from the crib
+alongside Kittiwake: ['Wren']

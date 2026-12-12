@@ -576,3 +576,37 @@ def lake_walk():
   <line x1="{v:.1f}" y1="125" x2="{v:.1f}" y2="96" stroke="{INK}" stroke-width="0.7" stroke-dasharray="2 2"/>
   <text x="{x(0) - 4:.1f}" y="140" font-size="9.5" font-style="italic">boat launch · feet along the Walk</text>
 </svg>"""
+
+
+def regatta_map():
+    """Case 40: the regatta course on Lake Tamsin, on a 100-yard grid (north is up)."""
+    s, ox, oy = 25, 170, 312
+    X = lambda gx: ox + gx * s
+    Y = lambda gy: oy - gy * s
+    grid = "".join(f'<line x1="{X(i)}" y1="{Y(0)}" x2="{X(i)}" y2="{Y(12)}" stroke="#bdbab5" stroke-width="0.6"/>' for i in range(13))
+    grid += "".join(f'<line x1="{X(0)}" y1="{Y(j)}" x2="{X(12)}" y2="{Y(j)}" stroke="#bdbab5" stroke-width="0.6"/>' for j in range(13))
+    nums = "".join(f'<text x="{X(i)}" y="{Y(0) + 13}" text-anchor="middle" font-size="9">{i}</text>' for i in range(0, 13, 2))
+    nums += "".join(f'<text x="{X(0) - 8}" y="{Y(j) + 3}" text-anchor="end" font-size="9">{j}</text>' for j in range(0, 13, 2))
+    P = {"F": (10, 2), "A": (2, 2), "B": (2, 8), "C": (10, 8), "D": (4, 11)}
+    legs = [("F", "A"), ("A", "B"), ("B", "C"), ("C", "D"), ("D", "F")]
+    def arrow(a, b):
+        (x0, y0), (x1, y1) = P[a], P[b]
+        mx, my = X(x0 + 0.7 * (x1 - x0)), Y(y0 + 0.7 * (y1 - y0))
+        import math
+        ang = math.degrees(math.atan2(Y(y1) - Y(y0), X(x1) - X(x0)))
+        return (f'<line x1="{X(x0)}" y1="{Y(y0)}" x2="{X(x1)}" y2="{Y(y1)}" stroke="{INK}" stroke-width="1.6" stroke-dasharray="6 3"/>'
+                f'<path d="M-6 -4 L4 0 L-6 4 Z" fill="{INK}" transform="translate({mx + 0:.1f} {my:.1f}) rotate({ang:.1f}) translate(-14 0)"/>')
+    out = "".join(arrow(a, b) for a, b in legs)
+    lab = {"F": ("START / FINISH", 10, 16), "A": ("A", -12, 4), "B": ("B", -12, 4), "C": ("C", 12, 4), "D": ("D", 0, -10)}
+    buoys = "".join(f'<circle cx="{X(x)}" cy="{Y(y)}" r="6" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+                    f'<text x="{X(x) + lab[k][1]}" y="{Y(y) + lab[k][2]}" text-anchor="{"start" if k == "F" else "middle"}" font-size="11" font-weight="700">{lab[k][0]}</text>'
+                    for k, (x, y) in P.items())
+    crib = f'<rect x="{X(6) - 5}" y="{Y(8) - 5}" width="10" height="10" fill="{TINT}" stroke="{INK}" stroke-width="1.4" transform="rotate(45 {X(6)} {Y(8)})"/>'
+    crib += f'<text x="{X(6) + 8}" y="{Y(8) - 8}" font-size="10" font-style="italic">old crib</text>'
+    return f"""<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  {grid}{nums}{out}{buoys}{crib}
+  <text x="{X(12) + 16}" y="{Y(12) + 4}" font-size="10.5" font-weight="700">N ↑</text>
+  <text x="{X(12) + 16}" y="{Y(10)}" font-size="10">one square</text><text x="{X(12) + 16}" y="{Y(10) + 13}" font-size="10">= 100 yards</text>
+  <text x="{X(0) - 26}" y="{Y(12) + 4}" text-anchor="end" font-size="10" font-style="italic">Heron Point</text>
+  <text x="{X(0) - 26}" y="{Y(12) + 17}" text-anchor="end" font-size="10" font-style="italic">(Dr. Ashby)</text>
+</svg>"""
