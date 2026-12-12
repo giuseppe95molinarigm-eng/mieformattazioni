@@ -1,0 +1,15 @@
+worlds: 14400  solutions: 1
+  Hank       pos=pitcher  bat=4
+  Lou        pos=catcher  bat=2
+  Dot        pos=first  bat=1
+  Skip       pos=third  bat=3
+  Wren       pos=second  bat=5
+necessity of each clue (solutions without it):
+  without 1    -> 9 solutions
+  without 2    -> 7 solutions
+  without 3    -> 4 solutions
+  without 4    -> 14 solutions
+  without 5    -> 2 solutions
+  without 6    -> 2 solutions
+  without 7    -> 9 solutions
+playing third: Skip

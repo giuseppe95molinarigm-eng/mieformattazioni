@@ -530,3 +530,27 @@ def green_paths():
         tx = x - 34 if n == "Bandstand" else x + 30 if n == "Memorial" else x
         out.append(f'<text x="{tx}" y="{ty}" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.5">{n.upper()}</text>')
     return f'<svg viewBox="0 0 640 335" xmlns="http://www.w3.org/2000/svg" {FONT}>{"".join(out)}</svg>'
+
+
+def ball_field():
+    """Case 37: the diamond at Tolliver Field, the first-base dugout and Benny's string."""
+    H, F, S, T = (320, 300), (430, 190), (320, 80), (210, 190)     # home, first, second, third
+    base = lambda p, lab, dx=0, dy=0: (f'<rect x="{p[0] - 8}" y="{p[1] - 8}" width="16" height="16" fill="#fff" stroke="{INK}" stroke-width="1.6" transform="rotate(45 {p[0]} {p[1]})"/>'
+                                       f'<text x="{p[0] + dx}" y="{p[1] + dy}" text-anchor="middle" font-size="11" font-weight="700">{lab}</text>')
+    # dugout: a long box beside the first-base line, behind a fence with one gap at its home-plate end
+    return f"""<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <path d="M320 300 L80 60 A340 340 0 0 1 560 60 Z" fill="none" stroke="{INK}" stroke-width="1" stroke-dasharray="3 4"/>
+  <polygon points="{H[0]},{H[1]} {F[0]},{F[1]} {S[0]},{S[1]} {T[0]},{T[1]}" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>
+  <circle cx="320" cy="190" r="10" fill="#fff" stroke="{INK}" stroke-width="1.4"/>
+  {base(H, "HOME", 0, 26)}{base(F, "1ST", 28, 4)}{base(S, "2ND", 0, -14)}{base(T, "3RD", -30, 4)}
+  <text x="320" y="214" text-anchor="middle" font-size="10.5">mound</text>
+  <rect x="420" y="296" width="190" height="34" fill="#fff" stroke="{INK}" stroke-width="2"/>
+  <text x="515" y="349" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1">KETTLES’ DUGOUT</text>
+  <line x1="442" y1="294" x2="610" y2="294" stroke="{INK}" stroke-width="3"/>
+  <text x="560" y="288" text-anchor="middle" font-size="10.5">chain-link fence</text>
+  <text x="426" y="284" text-anchor="middle" font-size="10.5" font-weight="700">gap</text>
+  <circle cx="470" cy="313" r="6" fill="{INK}"/>
+  <text x="482" y="317" font-size="10.5">coach’s seat</text>
+  <line x1="470" y1="313" x2="{T[0]}" y2="{T[1]}" stroke="{INK}" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <text x="18" y="350" font-size="10.5">- - -  Benny’s string: from the coach’s seat, out through the gap</text>
+</svg>"""

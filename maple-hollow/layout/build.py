@@ -198,6 +198,19 @@ keeping the end stool free. You say nothing. You are, after all, a guest in this
 <p>And you keep Winnie’s card on the corner of the desk, where you can see it while you work:</p>
 <p class="typed" style="text-align:center;font-size:12pt;margin:14pt 0">No. 1: the paper.</p>
 <p>Which paper? There are forty boxes of them in the attic.</p>
+</div>""", 3: """
+<div class="cont-head"><span><b>Sugaring Season in Tamsin Falls</b></span><span>Part Three</span></div>
+<div class="scene" style="margin-top:0.6in">
+<p>In March the sap runs, and so does everything else. The snowbanks go gray, the dirt roads turn to pudding, and every maple
+on Bellwether Lane wears a tin bucket like a hat. The sugarhouses steam day and night, and the whole valley smells of
+woodsmoke and syrup.</p>
+<p>Spring brings strangers, too: surveyors in clean boots, a man from Carver Junction who wants to see the Old Mill, a
+lawyer’s letter to the Select Board about “the Charter question”. Nobody will tell you what the Charter question is.
+Everybody has an opinion about it.</p>
+<p>You have started a second card of your own, under Winnie’s. A library book. A diary page. A glowing sheet of paper that
+shouldn’t glow. You don’t yet know what they add up to.</p>
+<p class="typed" style="text-align:center;font-size:12pt;margin:14pt 0">No. 1: the paper. No. 2: ?</p>
+<p>Ledger, who has come out from behind the radiator at last, sits on the card. It is, you think, a fair comment.</p>
 </div>"""}
 
 
