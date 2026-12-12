@@ -44,18 +44,18 @@ page(f"""
   {brush(cls="brush title-brush")}
   <div class="sub-plaque plaque"><span class="fifty">50</span><span class="words">Cozy Murder Mystery<br>Logic Puzzles</span></div>
   <div class="tagline">50 cases. One year.<br><b>One hidden killer.</b></div>
-  <div class="series">[Author Name]</div>
+  <div class="series">Mabel Quinnell</div>
 </div>""", 1, "")
 
 page("""
 <div class="copyright">
 <p><b>Murder in Tamsin Falls</b><br>50 Cozy Murder Mystery Logic Puzzles<br>A Tamsin Falls Casebook, Book One</p>
-<p>Copyright © 2027 by [Author Name]. All rights reserved. No part of this book may be reproduced in any form without
+<p>Copyright © 2027 by Mabel Quinnell. All rights reserved. No part of this book may be reproduced in any form without
 written permission from the publisher, except for brief quotations in reviews.</p>
 <p>This is a work of fiction. Tamsin Falls, its residents and its many, many murders are products of the author’s
 imagination. Any resemblance to real people, places or casseroles is coincidental.</p>
 <p>Every case in this book has been independently checked to have exactly one solution.</p>
-<p>Published by [Publisher / imprint] · [City]<br>ISBN [paperback]<br>First edition</p>
+<p>Published by Crooked Kettle Press<br>ISBN [paperback]<br>First edition</p>
 <p>Interior set in Libre Baskerville, Playfair Display, Cinzel and Work Sans (SIL Open Font License) and Special Elite (Apache License 2.0).</p>
 </div>""", 2, "")
 
