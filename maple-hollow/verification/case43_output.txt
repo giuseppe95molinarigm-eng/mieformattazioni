@@ -1,0 +1,4 @@
+the rules: Annabelle 0, Buddy 35, Cassie 10, Franklin 0, Georgie 0, Imogen 0 (longest uncleared minutes)
+trap: believing Buddy's one-sided story: Annabelle 0, Buddy 10, Cassie 10, Franklin 0, Georgie 0, Imogen 0 (longest uncleared minutes)
+trap: records only, no stories: Annabelle 15, Buddy 35, Cassie 10, Franklin 15, Georgie 15, Imogen 0 (longest uncleared minutes)
+killer: ['Buddy']
