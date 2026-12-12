@@ -1,0 +1,8 @@
+  1W      1 cubes -> poured 7:24 -> Fern    | 3-min rate: 7:42 -> Ines | 6-min rate: 7:09 -> -
+  1E      2 cubes -> poured 7:30 -> Hollis  | 3-min rate: 7:45 -> - | 6-min rate: 7:15 -> -
+  3W      3 cubes -> poured 7:36 -> Lyman   | 3-min rate: 7:48 -> Quint | 6-min rate: 7:21 -> -
+  3E      6 cubes -> poured 7:54 -> Odette  | 3-min rate: 7:57 -> - | 6-min rate: 7:39 -> -
+  stool 3 5 cubes -> poured 7:48 -> Quint   | 3-min rate: 7:54 -> Odette | 6-min rate: 7:33 -> -
+  stool 4 4 cubes -> poured 7:42 -> Ines    | 3-min rate: 7:51 -> - | 6-min rate: 7:27 -> -
+claims that don't match the ice: ['Lyman'] -> really at ['3W']
+the bench behind the victim (2E) is 3W: killer Lyman

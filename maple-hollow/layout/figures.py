@@ -610,3 +610,35 @@ def regatta_map():
   <text x="{X(0) - 26}" y="{Y(12) + 4}" text-anchor="end" font-size="10" font-style="italic">Heron Point</text>
   <text x="{X(0) - 26}" y="{Y(12) + 17}" text-anchor="end" font-size="10" font-style="italic">(Dr. Ashby)</text>
 </svg>"""
+
+
+def parlor_map():
+    """Case 46: The Scoop, from above. Three booths in a row along the north wall, high-backed benches back to back."""
+    out = []
+    for i, x0 in enumerate([90, 246, 402], start=1):
+        # west bench, table, east bench
+        out.append(f'<rect x="{x0}" y="40" width="26" height="90" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>')
+        out.append(f'<rect x="{x0 + 40}" y="50" width="70" height="70" fill="#fff" stroke="{INK}" stroke-width="1.4"/>')
+        out.append(f'<rect x="{x0 + 124}" y="40" width="26" height="90" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>')
+        out.append(f'<text x="{x0 + 75}" y="90" text-anchor="middle" font-size="12" font-weight="700">Booth {i}</text>')
+        out.append(f'<text x="{x0 + 13}" y="148" text-anchor="middle" font-size="10.5" font-weight="700">{i}W</text>')
+        out.append(f'<text x="{x0 + 137}" y="148" text-anchor="middle" font-size="10.5" font-weight="700">{i}E</text>')
+    # high backs where benches meet
+    for xb in [243, 399]:
+        out.append(f'<line x1="{xb}" y1="36" x2="{xb}" y2="134" stroke="{INK}" stroke-width="5"/>')
+    stools = "".join(f'<circle cx="{x}" cy="232" r="12" fill="#fff" stroke="{INK}" stroke-width="1.6"/>'
+                     f'<text x="{x}" y="236" text-anchor="middle" font-size="10.5" font-weight="700">{n}</text>'
+                     for n, x in zip(range(1, 5), [190, 270, 350, 430]))
+    victim = '<path d="M377 78 l12 12 m0 -12 l-12 12" stroke="#1c1a19" stroke-width="2.2"/>'
+    return f"""<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <line x1="40" y1="34" x2="610" y2="34" stroke="{INK}" stroke-width="3"/>
+  <text x="325" y="24" text-anchor="middle" font-size="10" font-style="italic">north wall · windows</text>
+  {''.join(out)}{victim}
+  <text x="300" y="185" text-anchor="middle" font-size="10" font-style="italic">aisle</text>
+  <rect x="150" y="252" width="320" height="26" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>
+  <text x="310" y="270" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1">COUNTER</text>
+  {stools}
+  <rect x="560" y="200" width="40" height="8" fill="{INK}"/><text x="580" y="222" text-anchor="middle" font-size="10">door</text>
+  <text x="40" y="200" font-size="10">▮ high bench backs,</text><text x="40" y="214" font-size="10">shoulder height</text>
+  <text x="40" y="232" font-size="10">✕ Mr. Whitby, on 2E</text>
+</svg>"""
