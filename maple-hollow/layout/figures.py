@@ -479,3 +479,27 @@ def long_exposure():
   {clock}{exit_sign}{''.join(paths)}{dot}
   <rect x="40" y="20" width="560" height="260" fill="none" stroke="{INK}" stroke-width="2.4"/>
 </svg>"""
+
+
+def garden_club_map():
+    """Case 26: the Garden Club's map of Bellwether Lane (plots 1-4 north side, 5-8 south side)."""
+    PLOTS = {1: ("", ["roses", "delphinium"]), 2: ("Thistlewood", ["foxglove", "monkshood", "rhubarb"]),
+             3: ("", ["tulips", "peonies"]), 4: ("Fairweather", ["foxglove", "boxwood"]),
+             5: ("", ["daffodils", "hosta"]), 6: ("", ["lily of the valley", "ferns"]),
+             7: ("Vickery", ["foxglove", "lilac"]), 8: ("", ["iris", "bleeding heart"])}
+    out = []
+    for n, (owner, plants) in PLOTS.items():
+        c, south = (n - 1) % 4, n > 4
+        x, y = 30 + c * 150, 196 if south else 22
+        out.append(f'<rect x="{x}" y="{y}" width="140" height="118" fill="#fff" stroke="{INK}" stroke-width="1.8"/>'
+                   f'<circle cx="{x + 18}" cy="{y + 18}" r="12" fill="{INK}"/>'
+                   f'<text x="{x + 18}" y="{y + 23}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{n}</text>'
+                   f'<text x="{x + 38}" y="{y + 23}" font-size="11.5" font-weight="700">{owner.upper() if owner else "— ? —"}</text>')
+        for k, pl in enumerate(plants):
+            out.append(f'<text x="{x + 12}" y="{y + 52 + k * 20}" font-size="11.5">✿ {pl}</text>')
+    return f"""<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="20" y="148" width="600" height="40" fill="{TINT}"/>
+  <text x="320" y="173" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3">BELLWETHER LANE</text>
+  <text x="30" y="172" font-size="11">← WEST</text><text x="610" y="172" text-anchor="end" font-size="11">EAST →</text>
+  {''.join(out)}
+</svg>"""

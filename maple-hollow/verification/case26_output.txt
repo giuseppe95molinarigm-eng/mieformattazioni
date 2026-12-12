@@ -1,0 +1,7 @@
+plants whose symptoms match exactly: ['lily of the valley']
+grows in plot(s): [6] | foxglove grows in: [2, 4, 7]
+arrangements: 120 solutions: [{'Cordelia': 1, 'Ethel': 3, 'Sybil': 5, 'Viola': 8, 'Nettie': 6}]
+  without clue 1: 2
+  without clue 2: 6
+  without clue 3: 6
+plot 6 belongs to: Nettie
