@@ -60,8 +60,8 @@ lent the 1862 letter.</p>
     page(cont_header(N, TITLE, "The lamp, the paper, the door") + """
 <div class="evidence">
 <div class="card"><div class="tag"><b>E1</b><span>Mr. Quill’s notebook · 6 p.m.</span></div>
-<table class="ledger" style="font-size:9pt"><tr><td>6:05</td><td>1789 Town Charter</td><td>GLOWS (?) — recheck</td></tr>
-<tr><td>6:10</td><td>1823 mill deed</td><td>dark</td></tr><tr><td>6:15</td><td>1862 letter (Fenwick)</td><td>dark</td></tr>
+<table class="ledger" style="font-size:9pt"><tr><td>6:05</td><td>1789 Town Charter (ours; from Fairweather Antiques, 1998)</td><td>GLOWS (?) — recheck</td></tr>
+<tr><td>6:10</td><td>1823 mill deed (ours)</td><td>dark</td></tr><tr><td>6:15</td><td>1862 letter (Fenwick)</td><td>dark</td></tr>
 <tr><td>6:20</td><td>1931 flood photograph</td><td>dark</td></tr><tr><td>6:25</td><td>1956 meeting poster</td><td>glows</td></tr>
 <tr><td>7:30</td><td>1841 survey map (Penrose)</td><td>dark</td></tr></table></div>
 <div class="card"><div class="tag"><b>E2</b><span>Dr. Ashby · 9:15 p.m.</span></div>

@@ -1,0 +1,7 @@
+worlds: 20  solutions: [('Opal', ('Opal', 'Walt'))]
+  without Opal    's statements -> 2 solutions
+  without Jasper  's statements -> 2 solutions
+  without Rosalind's statements -> 2 solutions
+  without Walt    's statements -> 1 solutions
+  without Millie  's statements -> 2 solutions
+note: Walt's two statements contradict each other, so he is visibly a liar — the entry point; the rest is fixed without him.
