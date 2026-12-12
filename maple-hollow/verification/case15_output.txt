@@ -1,0 +1,12 @@
+window of No. 1 sees: B1 C1
+window of No. 2 sees: D2 D3 D4 D5
+window of No. 3 sees: F3 F4
+window of No. 4 sees: (no window)
+window of No. 5 sees: B5 C5 D5 E5
+window of No. 6 sees: F3 F4
+  No. 1 (Gil): cannot reach the stovepipe unseen
+  No. 2 (Norma): E1 -> E2 -> D2 -> D3
+  No. 3 (Roscoe): cannot reach the stovepipe unseen
+  No. 5 (Avery): cannot reach the stovepipe unseen
+  No. 6 (Junie): cannot reach the stovepipe unseen
+could have done it: ['Norma']

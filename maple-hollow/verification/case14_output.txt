@@ -1,0 +1,14 @@
+counting open days only
+  Fran   returned Thu Dec 04 at desk                     claimed away Dec 05-Dec 12
+  Walt   returned Sat Dec 06 at desk                     claimed away Dec 08-Dec 12
+  Celia  returned Wed Dec 10 at desk                     claimed away Dec 06-Dec 09
+  Leon   returned Tue Dec 09 at bookmobile at the Green  claimed away Dec 08-Dec 10  <-- story broken
+  broken alibis: ['Leon']
+counting every day (the trap)
+  Fran   returned Tue Dec 02 at desk                     claimed away Dec 05-Dec 12
+  Walt   returned Fri Dec 05 at desk                     claimed away Dec 08-Dec 12
+  Celia  returned Tue Dec 09 at desk                     claimed away Dec 06-Dec 09  <-- story broken
+  Leon   returned Sun Dec 07 at bookmobile at the Green  claimed away Dec 08-Dec 10  (library closed that day!)
+  broken alibis: ['Celia']
+Only Leon is placed on the Green on Dec 9; Fran, Walt and Celia are away on records that cannot lie.
+Finale thread (◆): the binder's old sheet shows card 0417 had Poisonous Plants of the Northern Garden, Oct 20 - Nov 3.

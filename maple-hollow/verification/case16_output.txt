@@ -1,0 +1,13 @@
+worlds: 14400  solutions: 1
+  Dorothea   costume=Angel  scene=1
+  Rufus      costume=Donkey  scene=4
+  Clementine costume=Shepherd  scene=2
+  Barnaby    costume=Innkeeper  scene=3
+  Ivy        costume=Wise Man  scene=5
+necessity of each clue (solutions without it):
+  without 1    -> 12 solutions
+  without 2    -> 16 solutions
+  without 3    -> 18 solutions
+  without 4    -> 12 solutions
+  without 5    -> 12 solutions
+straw costume AND entered after Scene 2: ['Rufus']

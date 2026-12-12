@@ -1,0 +1,3 @@
+trail owners: {'A': 'Mae', 'B': 'Lyman', 'C': 'Hector', 'D': 'Fitz', 'E': 'Abigail'}
+killer: ['Fitz'] | ignoring crisp/softened: ['Hector', 'Fitz']
+matching by tread alone leaves trail D ambiguous between: ['Hector', 'Fitz']

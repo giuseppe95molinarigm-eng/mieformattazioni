@@ -323,3 +323,103 @@ def reading_room():
   <text x="300" y="177" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#fff">CIRCULATION DESK · MABEL</text>
   <text x="40" y="206" font-size="10.5">Carrels are numbered 1 to 5 from the door; “right after” means the next number up.</text>
 </svg>"""
+
+
+def _prints(pts, filled, step=13, off=4.5):
+    """Footprints along a polyline: alternating left/right ovals, filled = crisp, hollow = softened."""
+    import math
+    out, k = [], 0
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        L = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / L, (y2 - y1) / L
+        ang = math.degrees(math.atan2(uy, ux)) + 90
+        t = 0.0
+        while t < L:
+            s = off if k % 2 else -off
+            cx, cy = x1 + ux * t - uy * s, y1 + uy * t + ux * s
+            style = f'fill="{INK}"' if filled else f'fill="#fff" stroke="{INK}" stroke-width="1"'
+            out.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="2.4" ry="4" transform="rotate({ang:.0f} {cx:.1f} {cy:.1f})" {style}/>')
+            t += step; k += 1
+    return "".join(out)
+
+
+def snowy_green():
+    """Case 13: the Green after the first snow, with five trails (A-E) and the victim's (V)."""
+    trails = {
+        "A": ([(110, 44), (330, 92), (540, 44)], False, (330, 84)),
+        "B": ([(64, 112), (220, 246), (576, 256)], True, (150, 196)),
+        "C": ([(250, 296), (300, 196)], False, (258, 262)),
+        "C2": ([(312, 198), (296, 296)], False, None),
+        "D": ([(576, 84), (344, 160)], True, (470, 112)),
+        "D2": ([(296, 166), (64, 214)], True, (200, 168)),
+        "E": ([(64, 284), (330, 228), (470, 44)], True, (100, 262)),
+        "V": ([(420, 296), (336, 192)], True, (436, 276)),
+    }
+    body, labs = [], []
+    for k, (pts, filled, lab) in trails.items():
+        body.append(_prints(pts, filled))
+        if lab:
+            labs.append(f'<circle cx="{lab[0]}" cy="{lab[1]}" r="10" fill="#fff" stroke="{INK}" stroke-width="1.4"/>'
+                        f'<text x="{lab[0]}" y="{lab[1] + 4}" text-anchor="middle" font-size="11.5" font-weight="700">{k[0]}</text>')
+    return f"""<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="60" y="40" width="520" height="260" fill="#fff" stroke="{INK}" stroke-width="2"/>
+  <text x="320" y="24" text-anchor="middle" font-size="11" letter-spacing="1.5">CHURCH ST · CHURCH (NW) · COPPER KETTLE (NE)</text>
+  <text x="320" y="322" text-anchor="middle" font-size="11" letter-spacing="1.5">MAIN STREET</text>
+  <text x="40" y="170" text-anchor="middle" font-size="11" letter-spacing="1.5" transform="rotate(-90 40 170)">LIBRARY · MILL RD</text>
+  <text x="604" y="170" text-anchor="middle" font-size="11" letter-spacing="1.5" transform="rotate(90 604 170)">BELLWETHER LN · INN</text>
+  <text x="64" y="316" font-size="10.5">Town Hall corner</text>
+  {''.join(body)}{''.join(labs)}
+  <polygon points="309,153 331,153 346,168 346,190 331,205 309,205 294,190 294,168" fill="{TINT}" stroke="{INK}" stroke-width="1.8"/>
+  <text x="320" y="183" text-anchor="middle" font-size="10.5" font-weight="700">BAND-</text>
+  <text x="320" y="195" text-anchor="middle" font-size="10.5" font-weight="700">STAND</text>
+
+  <g transform="translate(70 344)">
+    <ellipse cx="6" cy="6" rx="2.4" ry="4" fill="{INK}"/><ellipse cx="14" cy="10" rx="2.4" ry="4" fill="{INK}"/>
+    <text x="26" y="12" font-size="11">crisp prints</text>
+    <ellipse cx="136" cy="6" rx="2.4" ry="4" fill="#fff" stroke="{INK}"/><ellipse cx="144" cy="10" rx="2.4" ry="4" fill="#fff" stroke="{INK}"/>
+    <text x="156" y="12" font-size="11">softened, half-filled prints</text>
+    <text x="360" y="12" font-size="11">V = the victim’s own trail</text>
+  </g>
+</svg>"""
+
+
+def ice_grid(blank=False):
+    """Case 15: the shanties on Pike Pond. 6 x 5 squares; window = thick bar, door = white notch with arrow."""
+    S, X0, Y0 = 70, 110, 30
+    shanties = {1: (0, 0, "E", "S"), 2: (3, 0, "S", "E"), 3: (5, 1, "S", "W"), 4: (2, 2, None, "N"),
+                5: (0, 4, "E", "N"), 6: (5, 4, "N", "W")}
+    thin = [(1, 2), (4, 2), (2, 4)]
+    out = []
+    for c in range(6):
+        out.append(f'<text x="{X0 + c * S + S / 2}" y="{Y0 - 8}" text-anchor="middle" font-size="12" font-weight="700">{"ABCDEF"[c]}</text>')
+    for r in range(5):
+        out.append(f'<text x="{X0 - 12}" y="{Y0 + r * S + S / 2 + 4}" text-anchor="end" font-size="12" font-weight="700">{r + 1}</text>')
+    for c in range(6):
+        for r in range(5):
+            out.append(f'<rect x="{X0 + c * S}" y="{Y0 + r * S}" width="{S}" height="{S}" fill="#fff" stroke="{INK}" stroke-width="0.8"/>')
+    for c, r in thin:
+        x, y = X0 + c * S, Y0 + r * S
+        out.append(f'<path d="M{x + 22} {y + 56} V{y + 14} l24 8 l-24 8" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>'
+                   f'<text x="{x + S / 2}" y="{y + 66}" text-anchor="middle" font-size="10.5">thin ice</text>')
+    px, py = X0 + 3 * S, Y0 + 2 * S
+    out.append(f'<circle cx="{px + S / 2}" cy="{py + S / 2 - 6}" r="9" fill="none" stroke="{INK}" stroke-width="2"/>'
+               f'<text x="{px + S / 2}" y="{py + S / 2 + 20}" text-anchor="middle" font-size="10.5">stovepipe</text>')
+    side = {"N": (0, 0, 1, 0), "S": (0, 1, 1, 1), "W": (0, 0, 0, 1), "E": (1, 0, 1, 1)}
+    for n, (c, r, w, d) in shanties.items():
+        x, y = X0 + c * S + 8, Y0 + r * S + 8
+        k = S - 16
+        out.append(f'<rect x="{x}" y="{y}" width="{k}" height="{k}" fill="{INK if n != 4 else TINT}" stroke="{INK}" stroke-width="2"/>')
+        out.append(f'<text x="{x + k / 2}" y="{y + k / 2 + 8}" text-anchor="middle" font-size="22" font-weight="700" fill="{"#fff" if n != 4 else INK}">{n}</text>')
+        if w:
+            a, b, c2, d2 = side[w]
+            out.append(f'<line x1="{x + a * k}" y1="{y + b * k}" x2="{x + c2 * k}" y2="{y + d2 * k}" stroke="#fff" stroke-width="5"/>'
+                       f'<line x1="{x + a * k}" y1="{y + b * k}" x2="{x + c2 * k}" y2="{y + d2 * k}" stroke="{INK}" stroke-width="5" stroke-dasharray="3 3"/>')
+        a, b, c2, d2 = side[d]
+        mx, my = x + (a + c2) / 2 * k, y + (b + d2) / 2 * k
+        horiz = d in "NS"
+        out.append(f'<rect x="{mx - (9 if horiz else 3)}" y="{my - (3 if horiz else 9)}" width="{18 if horiz else 6}" height="{6 if horiz else 18}" fill="#fff" stroke="{INK}" stroke-width="1.2"/>')
+    legend = (f'<g transform="translate({X0} {Y0 + 5 * S + 22})" font-size="11">'
+              f'<rect x="0" y="-9" width="22" height="12" fill="{INK}"/><text x="30" y="1">shanty</text>'
+              f'<line x1="100" y1="-3" x2="128" y2="-3" stroke="{INK}" stroke-width="5" stroke-dasharray="3 3"/><text x="136" y="1">window</text>'
+              f'<rect x="206" y="-6" width="18" height="6" fill="#fff" stroke="{INK}"/><text x="232" y="1">door</text>'
+              f'<text x="290" y="1">No. 4 (the victim’s) has no window</text></g>')
+    return f'<svg viewBox="0 0 640 410" xmlns="http://www.w3.org/2000/svg" {FONT}>{"".join(out)}{legend}</svg>'

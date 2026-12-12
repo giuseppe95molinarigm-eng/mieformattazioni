@@ -1,0 +1,4 @@
+loop = 40 min; pass 1 over the spot 2:22; pass 2 3:32 (forgetting the refuel: 3:02)
+true window                  2:22-3:32: {'Bonnie': '3:15-3:20'}
+forgetting the refuel        2:22-3:02: nobody
+ignoring the scraped tracks  any time-3:32: {'Bonnie': '3:15-3:20', 'Hal': '2:08-2:13'}
