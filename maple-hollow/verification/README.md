@@ -44,6 +44,42 @@ Gli alibi degli innocenti poggiano solo su documenti o su persone che non sono s
 | 10 Stop the Presses | TIMELINE | 4 sospettati × ora | morte alle 10:15 → solo Henrietta (ingenuo 10:07 → Lorna) |
 | 11 The Card Catalog ◆ | GRID | 14.400 | 1 (Hamish, scheda 0522); ogni indizio necessario |
 | 12 Turkey Trot | TIMELINE | 6 corridori | solo Marguerite ha minuti persi non giustificati (ingenuo: anche Ike) |
+| 13 First Snow | MAP | sentieri × impronte | solo Fitz (sentiero D); trappola Hector |
+| 14 Overdue Notice ◆ | TIMELINE | multe giorno per giorno | libro reso il 9 dic. → Leon (trappola: Celia) |
+| 15 Shanty Town | MAP | percorsi sul ghiaccio | solo Norma raggiunge il tubo della stufa (trappola: Roscoe) |
+| 16 All Is Calm | GRID | griglia completa | 1 (Rufus, Asino, scena 4); ogni indizio necessario |
+| 17 The Plow Route | TIMELINE | finestra 2:22–3:32 | solo Bonnie (trappole: rifornimento dimenticato, Hal) |
+| 19 Secret Santa | GRID | griglia completa | 1 (Marvin → Lorraine) |
+| 20 Carolers at the Door | ALIBI | telefonata fino alle 7:55 | solo Lucy (trappola: Henny) |
+| 21 Midnight at Town Hall | MAP | foto speculare | Vera al punch (trappola: Gwen) |
+| 22 The Attic ◆ | WITNESS | combinazioni di bugiardi | Slats sincero; Dixie colpevole |
+| 23 Sweeping Accusations | GRID | griglia completa | 1 (Florence, foglio E, sidro) |
+| 24 Frozen Assets | ALIBI | alibi incrociati | Grant Pell (trappola: alibi reciproco) |
+| 25 Six More Weeks | WITNESS | colpevole × bugiardi | Marigold; bugiardi Marigold e Toby |
+| 26 The Garden Club Map ◆ | MAP | 120 | mughetto, aiuola 6 → Nettie |
+| 27 Mud Season | TIMELINE | tracce nel fango | Wyatt (trappola: traccia serale di Lorraine) |
+| 28 Point of Order | GRID | griglia completa | Lottie, seggio 4 |
+| 29 The Bus to Carver Junction ◆ | ALIBI | ordine delle firme | Winston (trappola: Norbert) |
+| 30 Forty Clocks | TIMELINE | orologi sfasati | morte 3:35 → Dexter |
+| 31 April Fools | WITNESS | colpevole × bugiardi | Minnie |
+| 32 The Golden Egg | MAP | percorsi a 50 iarde/min | Dewey (trappola: Coral) |
+| 33 From the Archives ◆ | EVIDENCE | 4 alibi stampati | Ford (trappola: Delbert) |
+| 35 The Seed Swap | GRID | griglia completa | Bettina |
+| 36 Rummage Sale | ALIBI | viaggio di 6 minuti | Corliss (trappola 5 min: Marian, Beulah) |
+| 37 Opening Day | MAP | 14.400 | Skip in terza; ogni indizio necessario |
+| 38 Under the Black Light ◆ | EVIDENCE | 3 filtri (UV, carta, tempo) | lettera del 1862 → Harriet (trappola: mappa → Penrose) |
+| 39 Fourth of July | TIMELINE | ritardi suono, posizioni ogni 10 ft | sparo a 3.850 ft → Reggie (trappola: Teddy a 1.100 ft) |
+| 40 The Regatta | MAP | posizione di ogni barca alle 2:47 | Wren alla diga (trappola: Loon) |
+| 41 Dead Letter Office ◆ | WITNESS | 20 coppie colpevole/bugiardo | Opal (bugiardi Opal e Walt) |
+| 42 The County Fair | GRID 5×5 | enumerazione a stadi | 1 (Clyde alle 2:30); 13 indizi tutti necessari |
+| 43 Camp Pinecrest Reunion | ALIBI | catene di alibi a fette di 5 min | solo Buddy scoperto ≥15 min (trappole: storia unilaterale; solo registri) |
+| 44 The Strawberry Social | WITNESS | colpevole × 64 assegnazioni di verità | con 2 veri solo Eustace |
+| 45 The Ledger ◆ | TIMELINE | riga falsa + finestra 2:43–6:00 | Danforth (trappola: Thibodeau) |
+| 46 Heat Wave | MAP | ghiaccio a due velocità | Lyman su 3W (trappola: Quint) |
+| 47 The Old Mill Claim ◆ | ALIBI | timbro vs punzonatura | Wade (trappola: timbro 5:38) |
+| 48 Lights Out at the Drive-In | TIMELINE | pellicola rotta 9 min | morte 11:10 → Rex (trappola 11:01 → Sal) |
+| 49 The Founders' Day Gala | GRID 5×5 | enumerazione a stadi | 1 (Montgomery, posto 5); 13 indizi tutti necessari |
+| 50 Things That Don't Add Up | FINALE | intersezione dei 13 casi ◆ | Cornelius Fairweather; 4 conferme indipendenti |
 
 ## Alternative plausibili escluse (in sintesi)
 - **Caso 3:** se si pensa che "accanto alla torta di zucca" o "tavolo dispari" ammettano più letture, la disposizione in fila dei tavoli è stampata sia nel testo sia nella pianta.

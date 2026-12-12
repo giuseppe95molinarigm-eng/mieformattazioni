@@ -1,0 +1,9 @@
+means: ['Cornelius Fairweather', 'Lorraine Vickery', 'Mabel Thistlewood']
+away on Oct 30: ['Mabel Thistlewood', 'Lorraine Vickery']
+left: ['Cornelius Fairweather']
+  Cases 11 + 14  card 0417 is Cornelius's; 0417 borrowed Poisonous Plants of the Northern Garden, Oct 20 - Nov 3
+  Cases 18 + 45  Winnie expected someone 'about the house' on Oct 30; his register: 'Oct. 30 · appraisal, Marsh, 14 Bellwether Ln.'
+  Cases 45 + 50  the blue tin in Winnie's pantry is marked #212: his 'blue tole tea tin, Victorian', acquired Oct 28, not for sale
+  Cases 22 + 38  'The 1789 paper glows. It shouldn't.' / paper made before 1950 doesn't glow; the Charter, from Fairweather Antiques, glows
+  Cases 41 + 47  'I will speak to the seller myself on Thursday the 30th' / the $2,000,000 claim rests only on the 1789 Charter
+answer: Cornelius Fairweather; foxglove in a look-alike tin swapped on Oct 30; to hide the forged Charter and keep the mill claim

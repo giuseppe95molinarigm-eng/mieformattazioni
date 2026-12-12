@@ -1,0 +1,21 @@
+solutions: 1
+  Augusta    toast=1  seat=1  dessert=lemon  drink=champagne
+  Bertram    toast=5  seat=3  dessert=maple  drink=coffee
+  Cordelia   toast=2  seat=2  dessert=mousse  drink=tea
+  Montgomery toast=3  seat=5  dessert=praline  drink=cider
+  Philippa   toast=4  seat=4  dessert=crumble  drink=punch
+necessity of each clue:
+  without 1   -> 22 solutions
+  without 2   -> 7 solutions
+  without 3   -> 24 solutions
+  without 4   -> 6 solutions
+  without 5   -> 15 solutions
+  without 6   -> 2 solutions
+  without 7   -> 10 solutions
+  without 8   -> 22 solutions
+  without 9   -> 3 solutions
+  without 10  -> 6 solutions
+  without 11  -> 2 solutions
+  without 12  -> 13 solutions
+  without 13  -> 12 solutions
+seat 5, beside the guest of honor: Montgomery with praline

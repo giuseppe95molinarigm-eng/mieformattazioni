@@ -32,7 +32,7 @@ in poker debts and had said, that afternoon, that he didn’t intend to pay. He 
 
 
 def render(P):
-    page(case_header(N, TITLE, "Summer · Lakeside", "The Starlite Drive-In", "TIMELINE", 4, "Saturday, August 29") + """
+    page(case_header(N, TITLE.replace("Drive-In", "<span style=\"white-space:nowrap\">Drive-In</span>"), "Summer · Lakeside", "The Starlite Drive-In", "TIMELINE", 4, "Saturday, August 29") + """
 <div class="scene">
 <p>The Starlite Drive-In on the Carver Junction road closes for the season on the last Saturday of August with a double feature, a cartoon, and
 the longest line at the snack bar all year. The sound comes through the car radio, which means that every car in the lot hears every gunshot,

@@ -56,7 +56,7 @@ written permission from the publisher, except for brief quotations in reviews.</
 imagination. Any resemblance to real people, places or casseroles is coincidental.</p>
 <p>Every case in this book has been independently checked to have exactly one solution.</p>
 <p>Published by [Publisher / imprint] · [City]<br>ISBN [paperback]<br>First edition</p>
-<p>Interior set in Libre Baskerville, Playfair Display and Work Sans (SIL Open Font License) and Special Elite (Apache License 2.0).</p>
+<p>Interior set in Libre Baskerville, Playfair Display, Cinzel and Work Sans (SIL Open Font License) and Special Elite (Apache License 2.0).</p>
 </div>""", 2, "")
 
 # ---- contents
@@ -211,6 +211,32 @@ Everybody has an opinion about it.</p>
 shouldn’t glow. You don’t yet know what they add up to.</p>
 <p class="typed" style="text-align:center;font-size:12pt;margin:14pt 0">No. 1: the paper. No. 2: ?</p>
 <p>Ledger, who has come out from behind the radiator at last, sits on the card. It is, you think, a fair comment.</p>
+</div>""", 4: """
+<div class="cont-head"><span><b>Summer in Tamsin Falls</b></span><span>Part Four</span></div>
+<div class="scene" style="margin-top:0.6in">
+<p>Summer comes all at once, the way it does in the hills: one week the lake is too cold to look at, the next it is full of
+canoes, children and the Yacht Club’s eleven members arguing about the wind. The Green fills up with strangers in sun hats.
+The Copper Kettle sells more iced tea than coffee, and Gus takes it personally.</p>
+<p>Dr. Ashby spends his evenings on Heron Point with his birding log. Teddy spends hers following the mayor. Hazel has
+started sitting at Gus’s counter on Sundays too, which the whole town has noticed and nobody mentions.</p>
+<p>And the Charter question will not go away. There are surveyors at the Old Mill again, and a date for an auction, and a
+lawyer from Carver Junction who stops you on the post office steps to ask whether your great-aunt ever “said anything about
+the old papers.”</p>
+<p>You tell him the truth: she left you a shoebox. You do not tell him what is in it.</p>
+<p class="typed" style="text-align:center;font-size:12pt;margin:14pt 0">Things that don’t add up.</p>
+<p>By the end of the summer, you think, you will know what Winnie meant. You are right — though not in the way you expect.</p>
+</div>""", 5: """
+<div class="cont-head"><span><b>One Year Later</b></span><span>Part Five</span></div>
+<div class="scene" style="margin-top:0.6in">
+<p>The leaves are turning again on Bellwether Lane. A year ago you came here to sell a house. You have not sold it. You have
+learned which neighbors bring casseroles and which bring questions, and that the answer, in Tamsin Falls, is usually both.</p>
+<p>You have also learned to read a timetable, a ledger, a stamp on a ticket and the ice in a glass. You have learned that
+everybody lies about something, and that paper, mostly, doesn’t.</p>
+<p>Winnie learned all of that long before you. She noticed one thing that didn’t add up, and wrote it on a card, and the
+next night she was dead.</p>
+<p>This last case is hers. Everything you need is already in this book, in cases you have solved. Hazel will tell you which
+ones. The rest is up to you.</p>
+<p class="typed" style="text-align:center;font-size:12pt;margin:14pt 0">No. 1: the paper.</p>
 </div>"""}
 
 
@@ -248,8 +274,28 @@ for hp in sorted({hint_page(n) for n in written}):
 page(f"""<div class="part-page"><div class="pn plaque">The Answers</div><h2>Case Files Closed</h2>
 {brush(cls="brush part-brush")}{sprig_pair("One solution per page · read only your own", "sprig-line cases")}{big_leaf()}</div>""",
      SOLUTIONS_OPENER, "")
+page("", SOLUTIONS_OPENER + 1, "")          # blank verso, so every solution keeps its page side
 for n in written:
-    page(modules[n].SOLUTION, sol_page(n), "Solutions")
+    sol = modules[n].SOLUTION
+    for k, part in enumerate(sol if isinstance(sol, list) else [sol]):
+        page(part, sol_page(n) + k, "Solutions")
+
+if 50 in written:
+    page("""
+<div class="cont-head"><span><b>Epilogue</b></span><span>The first snow</span></div>
+<div class="scene" style="margin-top:0.5in">
+<p>The first snow comes early this year, on the second Saturday of November. You watch it from Winnie’s kitchen window — your kitchen
+window — with Ledger on the sill and a cup of chamomile from a new tin, bought at the pharmacy, with a price sticker still on the bottom.</p>
+<p>The Historical Society has taken the Charter down. The Old Mill belongs, once again, to nobody in particular, and the surveyors have gone home
+to Carver Junction. Teddy’s front page has run the same headline three weeks in a row, and the mayor has not once complained.</p>
+<p>Hazel came by on Tuesday with a casserole she claimed Gus had made. Gus came by on Wednesday and said he hadn’t. Mabel says that is the most
+romantic thing that has happened in Tamsin Falls since 1974, and that you are not to interfere.</p>
+<p>In the shoebox on the desk, Winnie’s card still says <i>No. 1: the paper.</i> Under it, in your own hand, you have written <i>Added up.</i></p>
+<p>And this morning, in the mail, a letter came from a lawyer in Carver Junction about a house on Lake Tamsin that nobody has lived in since
+1952, and a will that nobody can find. “Your great-aunt,” he writes, “was always so good with this sort of thing.”</p>
+<p>Ledger sits on it.</p>
+<p class="typed" style="text-align:center;font-size:12pt;margin:20pt 0 0">The end of Book One.</p>
+</div>""", sol_page(50) + 2, "Epilogue")
 
 # ------------------------------------------------------------------ structural check: worksheets face their evidence
 by_case = {}

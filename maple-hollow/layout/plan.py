@@ -4,6 +4,7 @@ Page map (8.5 x 11, ~284 pages):
   1–8 front matter · part divider (recto) + part intro (verso) · each case = 4 pages
   story (recto) | evidence (verso) + worksheet (recto) | notes (verso)
   223–232 Ask Mabel (five cases per page) · 233 Case Files Closed opener · 234 blank · 235–284 one solution per page
+  (the finale's runs over to 285) · 286 epilogue
 """
 
 CASES = [  # (no, title, type, difficulty)
