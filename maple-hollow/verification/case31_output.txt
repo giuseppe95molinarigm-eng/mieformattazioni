@@ -1,0 +1,5 @@
+solutions: [{'Rex': 'salt', 'Della': 'coins', 'Hobart': 'snake', 'Minnie': 'bucket'}]
+  worlds with Rex on the bucket that fit the rule: 0
+  worlds with Della on the bucket that fit the rule: 0
+  worlds with Hobart on the bucket that fit the rule: 0
+  worlds with Minnie on the bucket that fit the rule: 1
