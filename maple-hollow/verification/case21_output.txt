@@ -1,0 +1,6 @@
+arrangements: 120  solutions: 1 [{'Vera': 'punch bowl', 'Monty': 'piano', 'Gwen': 'windows', 'Rollo': 'coat rack', 'Hattie': 'stage'}]
+  without clue 1: 4 solutions
+  without clue 2: 4 solutions
+  without clue 3: 10 solutions
+  without clue 4: 8 solutions
+streak to the podium starts at the punch bowl (west): Vera | reading the print unflipped (windows): Gwen

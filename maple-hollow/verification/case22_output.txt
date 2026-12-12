@@ -1,0 +1,3 @@
+honest: Slats roles: {'Slats': 'porch', 'Dixie': 'attic', 'Lenny': 'van'}
+solutions: 1
+killers possible if liars may mix truth and lies: ['Dixie']

@@ -423,3 +423,59 @@ def ice_grid(blank=False):
               f'<rect x="206" y="-6" width="18" height="6" fill="#fff" stroke="{INK}"/><text x="232" y="1">door</text>'
               f'<text x="290" y="1">No. 4 (the victim’s) has no window</text></g>')
     return f'<svg viewBox="0 0 640 410" xmlns="http://www.w3.org/2000/svg" {FONT}>{"".join(out)}{legend}</svg>'
+
+
+def town_hall_plan():
+    """Case 21: the Town Hall main hall, as it really is (north at top)."""
+    return f"""<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="40" y="20" width="560" height="260" fill="#fff" stroke="{INK}" stroke-width="2.4"/>
+  <rect x="200" y="20" width="240" height="44" fill="{TINT}" stroke="{INK}" stroke-width="1.6"/>
+  <text x="320" y="48" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1">STAGE</text>
+  <circle cx="320" cy="10" r="0" />
+  <rect x="510" y="34" width="74" height="40" rx="4" fill="#fff" stroke="{INK}" stroke-width="1.6"/>
+  <text x="547" y="58" text-anchor="middle" font-size="11.5" font-weight="700">PIANO</text>
+  {''.join(f'<rect x="594" y="{y}" width="10" height="34" fill="#fff" stroke="{INK}" stroke-width="1.4"/>' for y in (110, 160, 210))}
+  <text x="578" y="180" text-anchor="end" font-size="11.5" font-weight="700">WINDOWS</text>
+  <rect x="380" y="270" width="70" height="14" fill="#fff" stroke="{INK}" stroke-width="1.6"/>
+  <text x="415" y="262" text-anchor="middle" font-size="11" font-weight="700">DOOR</text>
+  <text x="510" y="262" text-anchor="middle" font-size="11.5" font-weight="700">COAT RACK</text>
+  <circle cx="470" cy="250" r="6" fill="none" stroke="{INK}" stroke-width="1.6"/>
+  <ellipse cx="86" cy="170" rx="30" ry="18" fill="#fff" stroke="{INK}" stroke-width="1.6"/>
+  <text x="130" y="174" font-size="11.5" font-weight="700">PUNCH BOWL</text>
+  <rect x="304" y="160" width="32" height="26" fill="{INK}"/>
+  <text x="320" y="204" text-anchor="middle" font-size="11.5" font-weight="700">PODIUM</text>
+  <text x="320" y="218" text-anchor="middle" font-size="10.5">(Mr. Haskell)</text>
+  <circle cx="320" cy="86" r="12" fill="#fff" stroke="{INK}" stroke-width="1.4"/>
+  <path d="M320 86 V78 M320 86 h6" stroke="{INK}" stroke-width="1.4"/>
+  <text x="340" y="90" font-size="10.5">clock</text>
+  <text x="320" y="298" text-anchor="middle" font-size="10.5" letter-spacing="1">SOUTH · MAIN STREET</text>
+</svg>"""
+
+
+def long_exposure():
+    """Case 21: Teddy's two-minute exposure, printed MIRRORED (the clock and the EXIT sign read backwards)."""
+    W = 640
+    mx = lambda x: W - x          # mirror helper: true x -> printed x
+    streak = lambda d, w=2.6: f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+    # true positions: piano (547,54) windows (570,175) coat rack (470,250) punch bowl (86,170) stage (320,44) podium (320,173)
+    paths = [
+        streak(f"M{mx(96)} 168 C {mx(150)} 150, {mx(250)} 150, {mx(317)} 172 C {mx(250)} 196, {mx(160)} 196, {mx(100)} 176"),  # punch bowl -> podium -> back
+        streak(f"M{mx(540)} 56 q 6 4 12 0 q 6 -4 10 2", 2.2),          # piano: swaying at the keys
+        streak(f"M{mx(566)} 170 l -18 12 l 6 10", 2.2),                  # windows: a step or two
+        streak(f"M{mx(470)} 246 q -8 -10 -2 -16", 2.2),                  # coat rack
+        streak(f"M{mx(312)} 42 h 18", 2.2),                              # stage
+    ]
+    dot = f'<circle cx="{mx(320)}" cy="173" r="3.4" fill="#fff"/>'
+    g = 'fill="#a8a29c"'
+    clock = (f'<g transform="translate({mx(320)} 92) scale(-1 1)"><circle r="20" fill="none" stroke="#a8a29c" stroke-width="1.6"/>'
+             f'<text y="-8" text-anchor="middle" font-size="11" {g}>12</text><text x="13" y="4" text-anchor="middle" font-size="11" {g}>3</text>'
+             f'<text x="-13" y="4" text-anchor="middle" font-size="11" {g}>9</text><text y="17" text-anchor="middle" font-size="11" {g}>6</text>'
+             f'<path d="M0 0 V-11 M0 0 h8" stroke="#a8a29c" stroke-width="1.6"/></g>')
+    exit_sign = (f'<g transform="translate({mx(415)} 262) scale(-1 1)"><rect x="-22" y="-11" width="44" height="15" fill="none" stroke="#a8a29c"/>'
+                 f'<text y="0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a8a29c" letter-spacing="1">EXIT</text></g>')
+    return f"""<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" {FONT}>
+  <rect x="40" y="20" width="560" height="260" fill="{INK}"/>
+  <rect x="{mx(440)}" y="20" width="240" height="44" fill="none" stroke="#5a5550" stroke-width="1"/>
+  {clock}{exit_sign}{''.join(paths)}{dot}
+  <rect x="40" y="20" width="560" height="260" fill="none" stroke="{INK}" stroke-width="2.4"/>
+</svg>"""
