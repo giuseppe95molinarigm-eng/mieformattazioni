@@ -1,0 +1,11 @@
+entries that can't be Emil's: [('Tue', '4:00', 215)]
+last genuine entry: Wednesday 2:00 p.m.; phone record: Emil called his sister 2:40-2:43 p.m.
+death window: Wednesday 2:43 p.m. to 6:00 p.m. (no 'closed' line)
+  J. Thibodeau  admitted to Carver Junction Hospital 2:30 p.m. for oral surgery, kept overnight
+  H. Danforth   parking ticket, Mill Street outside No. 9, 3:20 p.m.
+  R. Sheffield  on the 1:15 train to Boston (stamped ticket), home Friday
+  M. Gorski     running the church rummage table 1-6 (Rev. Hale)
+  P. Lindqvist  at the Copper Kettle counter 1:45-6:15 (Gus)
+  E. Corcoran   bridge at her house 2-6 with three guests; came for her sampler Thursday 10 a.m., no answer
+the forged line covers item 215 -> H. Danforth — who was on Mill Street at 3:20 Wednesday
+trap: the last genuine visitor (2:00 p.m., #211 -> J. Thibodeau ) was in hospital by 2:30, before Emil's 2:40 phone call
