@@ -1,0 +1,16 @@
+worlds: 14400  solutions: 1
+  Harlan     seat=3  article=1
+  Minerva    seat=1  article=2
+  Quentin    seat=5  article=3
+  Lottie     seat=4  article=4
+  Edgar      seat=2  article=5
+necessity of each clue (solutions without it):
+  without 1    -> 18 solutions
+  without 2    -> 3 solutions
+  without 3    -> 12 solutions
+  without 4    -> 10 solutions
+  without 5    -> 9 solutions
+  without 6    -> 4 solutions
+  without 7    -> 4 solutions
+  without 8    -> 10 solutions
+seat 4: Lottie
