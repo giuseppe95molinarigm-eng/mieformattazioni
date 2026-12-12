@@ -1,0 +1,18 @@
+worlds: 14400  solutions: 1
+  Ferris     contents=tulips  label=crocus
+  Bettina    contents=daffodils  label=shallots
+  Hamlin     contents=shallots  label=garlic
+  Winona     contents=garlic  label=tulips
+  Leopold    contents=crocus  label=daffodils
+necessity of each clue (solutions without it):
+  without fact -> 4 solutions
+  without 1    -> 5 solutions
+  without 2    -> 2 solutions
+  without 3    -> 2 solutions
+  without 4    -> 2 solutions
+  without 5    -> 2 solutions
+  without 6    -> 4 solutions
+  without 7    -> 9 solutions
+  without 8    -> 4 solutions
+  without 9    -> 5 solutions
+brought the daffodils: Bettina
