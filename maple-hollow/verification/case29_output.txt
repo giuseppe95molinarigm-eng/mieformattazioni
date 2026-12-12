@@ -1,0 +1,7 @@
+line 1: Winston       wrote 3:00  -> really boarded between 2:40 and 2:55
+line 2: Ray (driver)  wrote 2:55  -> really boarded between 2:55 and 2:55
+line 3: Clara         wrote 3:05  -> really boarded between 2:55 and 3:10
+line 4: Mabel         wrote 3:10  -> really boarded between 3:10 and 3:10
+line 5: Sylvester     wrote 3:12  -> really boarded between 3:10 and 3:20
+line 6: Norbert       wrote 2:50  -> really boarded between 3:10 and 3:20
+boarded while the bus was unattended (2:40-2:55): ['Winston'] | trusting the written times: ['Norbert']
