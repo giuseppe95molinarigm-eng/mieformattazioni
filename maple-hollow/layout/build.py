@@ -184,6 +184,20 @@ me,” she says. “Unofficially. Twenty summers of her crosswords — you’ve 
 day before she died:</p>
 <p class="typed" style="text-align:center;font-size:12pt;margin:14pt 0">Things that don’t add up — No. 1: the paper.</p>
 <p>There is no No. 2.</p>
+</div>""", 2: """
+<div class="cont-head"><span><b>Winter in Tamsin Falls</b></span><span>Part Two</span></div>
+<div class="scene" style="margin-top:0.6in">
+<p>The first snow comes in December and the last of it goes some time in April, and in between Tamsin Falls turns inward.
+The Copper Kettle steams up by seven. The Gazette prints the plow schedule on page one, under the police log. Ledger
+discovers the radiator in Winnie’s study and is not seen again until March.</p>
+<p>Lieutenant Roy Kessler of the State Police discovers Tamsin Falls too. He drives over from Carver Junction whenever a case
+makes the county paper, arrests the first person who looks guilty and drives home before the roads ice up. Hazel lets him.
+Then she brings the file to your kitchen table.</p>
+<p>You notice that she has started taking her coffee at Gus’s counter instead of in a booth. You notice that Gus has started
+keeping the end stool free. You say nothing. You are, after all, a guest in this town.</p>
+<p>And you keep Winnie’s card on the corner of the desk, where you can see it while you work:</p>
+<p class="typed" style="text-align:center;font-size:12pt;margin:14pt 0">No. 1: the paper.</p>
+<p>Which paper? There are forty boxes of them in the attic.</p>
 </div>"""}
 
 

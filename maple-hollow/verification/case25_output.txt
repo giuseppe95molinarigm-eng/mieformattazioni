@@ -1,0 +1,5 @@
+if Phineas  did it: liars = ['Phineas', 'Marigold', 'Toby', 'Lorraine']  (4 liars)
+if Marigold did it: liars = ['Marigold', 'Toby']  (2 liars)
+if Toby     did it: liars = ['Toby']  (1 liars)
+if Lorraine did it: liars = ['Marigold']  (1 liars)
+solutions (killer, liars): [('Marigold', ['Marigold', 'Toby'])]
