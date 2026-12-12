@@ -1,0 +1,2 @@
+could have taken the box: {'Corliss': 'free 10:18-10:33'}
+forgetting the walk back to the hall (5 minutes): ['Corliss', 'Marian', 'Beulah']
