@@ -1,0 +1,8 @@
+swapped tonight: ['1862 letter'] | counting tape glow too: ['1862 letter', '1841 survey map']
+  Lyle     alone in gallery:  1 min  paper: yes  -> no
+  Junie    alone in gallery:  0 min  paper: yes  -> no
+  Harriet  alone in gallery:  8 min  paper: yes  -> CAN
+  Penrose  alone in gallery: 14 min  paper: no   -> no
+  Ada      alone in gallery:  0 min  paper: no   -> no
+culprit: ['Harriet']
+trap: thinking the survey map was swapped points at its lender, Penrose, who was alone from 8:20 — but he had no Crandall Bond.
