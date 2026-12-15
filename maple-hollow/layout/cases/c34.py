@@ -48,7 +48,7 @@ def render(P):
     fresh syrup every twenty minutes and writing down every draw in a battered ledger.</p>
     <p>On Friday night, the draws stopped. At 10:20, Officer Castellanos noticed that the column of steam above the sugarhouse
     had thinned to nothing. He drove up the dead-end road and found Amos on the floor beside the evaporator, an old wooden sap
-    mallet on the boards next to him. The last batch had scorched in the pan.</p>
+    mallet on the boards next to him.</p>
     <p>Amos had five visitors that night and quarreled with every one of them. <b>Hollis Brandt</b>, his neighbor, wanted the
     boundary moved twelve feet. <b>June Tuttle</b>, his fiancée of thirty-one years, had come to give back the ring. <b>Lorraine
     Vickery</b>, his cousin and heir, wanted him to sell the sugar bush to a resort developer. <b>Pete Szymanski</b>, his hired
@@ -60,7 +60,7 @@ def render(P):
     </div>
     <div class="question"><p>In what order did the five visitors arrive — and which of them was with Amos after the last moment
     he is known to have been alive?</p></div>
-    <figure>{sugarhouse_map()}<figcaption>The only two ways to the sugarhouse: Sugarhouse Road and the snowmobile trail</figcaption></figure>
+    <figure style="margin:4pt auto 0;width:94%">{sugarhouse_map()}<figcaption>The only two ways in: Sugarhouse Road and the snowmobile trail</figcaption></figure>
     """, P, "Case 34", (34, "story"))
 
     page(cont_header(34, "The Last Boil", "The facts") + """
@@ -68,7 +68,7 @@ def render(P):
     <div class="card wide"><div class="tag"><b>F1</b><span>Benny’s notebook · the wall clock</span></div>
     <p class="benny">Reached sugarhouse 10:20 p.m. by my watch (set by radio at 6 p.m.). Wall clock reads 10:05. Wind-up
     pendulum, no plug — power can’t touch it. At 11:20 by my watch it read 11:05.</p>
-    <p>Lorraine: “That clock keeps perfect time. Just never the right time. Like Amos.”</p></div>
+    </div>
     <div class="card wide"><div class="tag"><b>F2</b><span>Amos’s boil ledger, Friday</span></div>
     <p>Every twenty minutes Amos began a draw and logged the time it <i>began</i>, off the wall clock. A draw takes two
     minutes; no one else ever did one. Every entry is in his own hand.</p>

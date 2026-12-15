@@ -278,7 +278,6 @@ for hp in sorted({hint_page(n) for n in written}):
 page(f"""<div class="part-page"><div class="pn plaque">The Answers</div><h2>Case Files Closed</h2>
 {brush(cls="brush part-brush")}{sprig_pair("One solution per page · read only your own", "sprig-line cases")}{big_leaf()}</div>""",
      SOLUTIONS_OPENER, "")
-page("", SOLUTIONS_OPENER + 1, "")          # blank verso, so every solution keeps its page side
 for n in written:
     sol = modules[n].SOLUTION
     for k, part in enumerate(sol if isinstance(sol, list) else [sol]):
@@ -300,6 +299,7 @@ romantic thing that has happened in Tamsin Falls since 1974, and that you are no
 <p>Ledger sits on it.</p>
 <p class="typed" style="text-align:center;font-size:12pt;margin:20pt 0 0">The end of Book One.</p>
 </div>""", sol_page(50) + 2, "Epilogue")
+    page("", sol_page(50) + 3, "")      # last page stays blank: the printer prints its production code there
 
 # ------------------------------------------------------------------ structural check: worksheets face their evidence
 by_case = {}

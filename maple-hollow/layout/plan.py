@@ -3,8 +3,8 @@
 Page map (8.5 x 11, ~284 pages):
   1–8 front matter · part divider (recto) + part intro (verso) · each case = 4 pages
   story (recto) | evidence (verso) + worksheet (recto) | notes (verso)
-  223–232 Ask Mabel (five cases per page) · 233 Case Files Closed opener · 234 blank · 235–284 one solution per page
-  (the finale's runs over to 285) · 286 epilogue
+  223–232 Ask Mabel (five cases per page) · 233 Case Files Closed opener · 234–283 one solution per page
+  (the finale's runs over to 284) · 285 epilogue · 286 blank (the printer's production code goes there)
 """
 
 CASES = [  # (no, title, type, difficulty)
@@ -37,7 +37,7 @@ CASES = [  # (no, title, type, difficulty)
 PARTS = [(1, "One", "The Leaves Fall", "Autumn", 1, 12, 9), (2, "Two", "Snowbound", "Winter", 13, 25, 59),
          (3, "Three", "Mud &amp; Maple", "Sugaring Season", 26, 37, 113), (4, "Four", "Lakeside", "Summer", 38, 49, 163),
          (5, "Five", "The Finale", "One Year Later", 50, 50, 213)]
-ASK_MABEL, SOLUTIONS = 223, 235
+ASK_MABEL, SOLUTIONS = 223, 234
 SOLUTIONS_OPENER = 233
 
 
@@ -67,4 +67,4 @@ def part_of(n):
 # never two cases of the same type in a row
 for (a, _, ta, _), (b, _, tb, _) in zip(CASES, CASES[1:]):
     assert ta != tb, f"cases {a} and {b} share the type {ta}"
-assert sol_page(50) == 284 and hint_page(50) == 232
+assert sol_page(50) == 283 and hint_page(50) == 232
