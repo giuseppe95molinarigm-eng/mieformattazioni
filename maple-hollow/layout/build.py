@@ -51,6 +51,7 @@ page("""
 <div class="copyright">
 <p><b>Murder in Tamsin Falls</b><br>50 Cozy Murder Mystery Logic Puzzles<br>A Tamsin Falls Casebook, Book One</p>
 <p class="imprint-head"><b>Imprint</b></p>
+<p><img src="lpm_logo.png" alt="Lucid Page Media" style="width:0.85in;height:auto;display:block"></p>
 <p>Lucid Page Media<br>(an imprint of Orbita Media GmbH)<br>Ericusspitze 4<br>20457 Hamburg<br>Germany</p>
 <p>Website: https://lucidpagemedia.com<br>Contact: contact@lucidpagemedia.com</p>
 <p>1st Edition<br>Copyright © 2026 Mabel Quinnell<br>ISBN: 978-3-69296-936-7</p>
