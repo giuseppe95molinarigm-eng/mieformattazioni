@@ -50,12 +50,14 @@ page(f"""
 page("""
 <div class="copyright">
 <p><b>Murder in Tamsin Falls</b><br>50 Cozy Murder Mystery Logic Puzzles<br>A Tamsin Falls Casebook, Book One</p>
-<p>Copyright © 2027 by Mabel Quinnell. All rights reserved. No part of this book may be reproduced in any form without
-written permission from the publisher, except for brief quotations in reviews.</p>
+<p>Lucid Page Media<br>(an imprint of Orbita Media GmbH)<br>Ericusspitze 4<br>20457 Hamburg<br>Germany</p>
+<p>Website: https://lucidpagemedia.com<br>Contact: contact@lucidpagemedia.com</p>
+<p>1st Edition<br>Copyright © 2026 Mabel Quinnell<br>ISBN: 978-3-69296-936-7</p>
+<p>All rights reserved. No part of this publication may be reproduced, in whole or in part, without the publisher’s prior written permission.</p>
 <p>This is a work of fiction. Tamsin Falls, its residents and its many, many murders are products of the author’s
 imagination. Any resemblance to real people, places or casseroles is coincidental.</p>
-<p>Every case in this book has been independently checked to have exactly one solution.</p>
-<p>Published by Crooked Kettle Press<br>ISBN [paperback]<br>First edition</p>
+<p>The cover illustration was created with the help of artificial intelligence. All text and puzzles are original,
+and every case has been independently checked to have exactly one solution.</p>
 <p>Interior set in Libre Baskerville, Playfair Display, Cinzel and Work Sans (SIL Open Font License) and Special Elite (Apache License 2.0).</p>
 </div>""", 2, "")
 

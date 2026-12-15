@@ -154,7 +154,7 @@ h1 .red {{ color: #e2553f; }}
 .imprint .kettle {{ width: 0.5in; height: 0.47in; }}
 .imprint .nm {{ font: 700 8.4pt/1.25 "Cinz"; letter-spacing: .2em; color: {CREAM}; }}
 .imprint .nm small {{ display: block; font: 400 6.8pt "Cinz"; letter-spacing: .26em; color: #bfb197; }}
-.imprint .cat {{ margin-left: 0.28in; padding-left: 0.18in; border-left: 1px solid rgba(214,166,74,.55);
+.imprint .cat {{ margin-left: 0.22in; padding-left: 0.18in; border-left: 1px solid rgba(214,166,74,.55);
                  font: 700 7.2pt/1.5 "Cinz"; letter-spacing: .2em; color: #bfb197; }}
 
 /* ---------- spine ---------- */
@@ -167,7 +167,7 @@ h1 .red {{ color: #e2553f; }}
 .spine .a {{ font: 700 10.5pt "Cinz"; letter-spacing: .24em; color: {CREAM}; white-space: nowrap; }}
 .spine .num {{ position: absolute; left: 0; width: {SPINE}in; top: 0.62in; text-align: center; font: 900 17pt "Deco"; color: #e2553f; }}
 .spine .num small {{ display: block; font: 700 5.4pt "Cinz"; letter-spacing: .18em; color: {CREAM}; margin-top: -0.02in; }}
-.spine .kettle {{ position: absolute; left: {(SPINE - 0.34) / 2}in; bottom: 0.6in; width: 0.34in; height: 0.32in; }}
+.spine .leaf.foot {{ position: absolute; left: {(SPINE - 0.24) / 2}in; bottom: 0.62in; width: 0.24in; height: 0.24in; margin: 0; }}
 
 /* ---------- front additions ---------- */
 .author {{ left: {FRONT_X + 4.25 + 0.137 - 1.75}in; width: 3.5in; height: 0.5in; top: 10.2in; }}
@@ -249,7 +249,7 @@ def html():
   <div class="tag">
     <div class="l1">50 cases. One year. <b>One hidden killer.</b></div>
     {brush()}
-    <div class="imprint">{kettle()}<div class="nm">Crooked Kettle<small>Press</small></div>
+    <div class="imprint"><div class="nm">Lucid Page Media<small>Hamburg</small></div>
       <div class="cat">Puzzles &amp; Games<br>Mystery</div></div>
   </div>
 </div>
@@ -257,7 +257,7 @@ def html():
 <div class="abs spine">
   <div class="num">50<small>Cases</small></div>
   <div class="run"><span class="t">Murder<span class="in">in</span>Tamsin Falls</span>{leaf()}<span class="a">Mabel Quinnell</span></div>
-  {kettle(cls="kettle")}
+  {leaf(cls="leaf foot")}
 </div>
 
 <div class="abs author">{plaque_svg()}<span>Mabel Quinnell</span></div>
