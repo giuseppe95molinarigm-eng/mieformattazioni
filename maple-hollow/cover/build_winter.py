@@ -87,7 +87,7 @@ body {{ position: relative; overflow: hidden; background: {NAVY}; color: {CREAM}
 .front .t1 {{ top: 3.86in; font-size: 92pt; letter-spacing: .01em; }}
 .front .t3 {{ top: 5.12in; font-size: 62pt; }}
 .front .brush1 {{ position: absolute; left: 1.0in; width: 6.5in; height: 0.3in; top: 5.86in; opacity: .95; }}
-.front .t2 {{ position: absolute; left: 1.5in; width: 5.5in; top: 4.86in; display: flex; justify-content: center; align-items: center;
+.front .t2 {{ position: absolute; left: 1.5in; width: 5.5in; top: 4.8in; display: flex; justify-content: center; align-items: center;
               gap: 0.16in; font: italic 700 25pt "Play"; color: {CREAM}; }}
 .front .t2 .sprig {{ width: 0.75in; height: 0.19in; }}
 .front .fifty {{ position: absolute; left: 1.45in; width: 5.6in; top: 6.15in; height: 0.86in; }}
