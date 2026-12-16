@@ -1,0 +1,193 @@
+"""Re-seat the designer's Canva cover on the ShelfPublisher template and make it print-ready.
+
+Fixes the points of ShelfPublisher's cover check:
+  * size: the Canva page is 417.51 x 263.52 mm; the cover must be 453.393 x 285.75 mm
+    (0.125 in bleed, 0.600 in spine for 286 pages)
+  * resolution: every image in the Canva file is 96-141 dpi; each is upscaled 3x
+    (Lanczos + light sharpening) and the page is rendered at 400 dpi
+  * colour: RGB with ICC profiles -> one DeviceCMYK image (no profiles), PDF/X-1a:2001
+  * trim box: TrimBox/BleedBox are written, so the 3.175 mm bleed is explicit
+The spine is rebuilt at the real 15.24 mm width (the Canva spine was 21.5 mm wide and
+misspelled the author as "MABEL QUINNEL").
+
+Run from maple-hollow/:  python3 cover/designer/fix_designer.py
+"""
+import subprocess, sys, tempfile, datetime
+from pathlib import Path
+
+import numpy as np
+import pikepdf
+from PIL import Image, ImageCms, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent                      # maple-hollow/
+SRC = HERE / "Tamsin_Falls_designer.pdf"
+OUT = HERE.parent / "Tamsin_Falls_Cover_Designer_Fixed.pdf"
+FONTS = ROOT / "layout" / "fonts"
+CMYK_ICC = "/usr/share/color/icc/ghostscript/default_cmyk.icc"
+
+DPI = 400
+SHEET_W_IN, SHEET_H_IN = 17.85, 11.25
+BLEED, SPINE, TRIM_W = 0.125, 0.600, 8.5
+W, H = round(SHEET_W_IN * DPI), round(SHEET_H_IN * DPI)        # 7140 x 4500
+PANEL = round((BLEED + TRIM_W) * DPI)                           # 3450
+SPINE_PX = round(SPINE * DPI)                                   # 240
+
+# Canva page rendered at 440 dpi: back = x 0..3419, spine 3421..3794, front 3797..7231;
+# the top 12 rows are white (Canva's page box is offset by 8 pt).
+RENDER_DPI = 440
+BACK_X, FRONT_X, TOP = (0, 3420), (3797, 7232), 12
+
+NAVY = (5, 17, 36)
+CREAM = "#f9edcf"
+
+
+def render_source(tmp):
+    up = tmp / "up.pdf"
+    subprocess.run([sys.executable, str(HERE / "upscale_images.py"), str(SRC), str(up)], check=True)
+    subprocess.run(["pdftoppm", "-r", str(RENDER_DPI), "-png", "-singlefile", str(up), str(tmp / "src")], check=True)
+    return Image.open(tmp / "src.png").convert("RGB")
+
+
+def panel(src, x0, x1, outer):
+    """Crop one panel, centre it vertically in 4500 px, pad the outer (non-spine) edge by mirroring."""
+    p = np.asarray(src.crop((x0, TOP, x1, src.height)))
+    extra = p.shape[0] - H
+    assert extra >= 0, extra
+    p = p[extra // 2: extra // 2 + H]
+    pad = PANEL - p.shape[1]
+    assert 0 <= pad < 60, pad          # < 3.8 mm, lands mostly in the bleed
+    if pad:
+        if outer == "left":
+            p = np.concatenate([p[:, :pad][:, ::-1], p], axis=1)
+        else:
+            p = np.concatenate([p, p[:, -pad:][:, ::-1]], axis=1)
+    return Image.fromarray(p)
+
+
+SPINE_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face {{ font-family: "PF"; src: url("{fonts}/PlayfairDisplay[wght].ttf"); font-weight: 400 900; }}
+@font-face {{ font-family: "Cinz"; src: url("{fonts}/static/Cinzel-700.ttf"); font-weight: 700; }}
+html, body {{ margin: 0; background: rgb{navy}; }}
+#s {{ position: relative; width: {w}in; height: {h}in; overflow: hidden; background: rgb{navy}; }}
+.run {{ position: absolute; left: 50%; top: 50%; width: {runlen}in; height: 0.475in;
+        transform: translate(-50%, -50%) rotate(90deg);
+        display: flex; align-items: center; justify-content: space-between; color: {cream}; }}
+.t {{ font: 400 22.5pt "PF"; letter-spacing: .07em; white-space: nowrap; }}
+.a {{ font: 700 12.5pt "Cinz"; letter-spacing: .24em; white-space: nowrap; }}
+svg {{ width: 0.24in; height: 0.24in; }}
+</style></head><body><div id="s"><div class="run">
+<span class="t">MURDER IN TAMSIN FALLS</span>{flake}<span class="a">MABEL QUINNELL</span>
+</div></div></body></html>"""
+
+FLAKE = ('<svg viewBox="-12 -12 24 24"><g stroke="{c}" stroke-width="1.5" stroke-linecap="round" fill="none">'
+         + "".join(f'<g transform="rotate({a})"><line y1="0" y2="-11"/><polyline points="-3,-9 0,-6.5 3,-9"/>'
+                   f'<polyline points="-2.5,-5 0,-3.2 2.5,-5"/></g>' for a in range(0, 360, 60))
+         + "</g></svg>")
+
+
+def render_spine(tmp):
+    html = tmp / "spine.html"
+    html.write_text(SPINE_HTML.format(fonts=FONTS.as_uri(), navy=NAVY, cream=CREAM, w=SPINE, h=SHEET_H_IN,
+                                      runlen=SHEET_H_IN - 2 * 0.95, flake=FLAKE.format(c=CREAM)))
+    png = tmp / "spine.png"
+    js = f"""
+const {{ chromium }} = require('playwright');
+(async () => {{
+  const b = await chromium.launch();
+  const p = await b.newPage({{ deviceScaleFactor: {DPI / 96} }});
+  await p.goto({str(html.as_uri())!r});
+  await p.evaluate(() => document.fonts.ready);
+  await p.locator('#s').screenshot({{ path: {str(png)!r} }});
+  await b.close();
+}})();"""
+    subprocess.run(["node", "-e", js], check=True)
+    return Image.open(png).convert("RGB").resize((SPINE_PX, H), Image.LANCZOS)
+
+
+def check_spine_text(sp):
+    """Cream pixels must stay inside the 0.475 in text strip (1/16 in clear at each fold)."""
+    a = np.asarray(sp).astype(int)
+    cols = np.where((a.sum(2) > 450).any(0))[0]
+    edge = round(0.0625 * DPI)
+    assert cols.min() >= edge and cols.max() < SPINE_PX - edge, (cols.min(), cols.max())
+
+
+def to_pdf(rgb, path):
+    cmyk = ImageCms.profileToProfile(rgb, ImageCms.createProfile("sRGB"), CMYK_ICC,
+                                     renderingIntent=ImageCms.Intent.PERCEPTUAL, outputMode="CMYK")
+    jpg = path.with_suffix(".cmyk.jpg")
+    cmyk.save(jpg, "JPEG", quality=95, dpi=(DPI, DPI))
+    data = jpg.read_bytes()
+    jpg.unlink()
+
+    pw, ph = SHEET_W_IN * 72, SHEET_H_IN * 72
+    b = BLEED * 72
+    pdf = pikepdf.new()
+    img = pikepdf.Stream(pdf, data)
+    img.Type, img.Subtype = pikepdf.Name.XObject, pikepdf.Name.Image
+    img.Width, img.Height = cmyk.width, cmyk.height
+    img.ColorSpace, img.BitsPerComponent = pikepdf.Name.DeviceCMYK, 8
+    img.Filter = pikepdf.Name.DCTDecode
+    # PIL writes Adobe-style (inverted) CMYK JPEGs
+    img.Decode = pikepdf.Array([1, 0, 1, 0, 1, 0, 1, 0])
+    content = pikepdf.Stream(pdf, f"q {pw:.4f} 0 0 {ph:.4f} 0 0 cm /Im0 Do Q".encode())
+    page = pikepdf.Dictionary(
+        Type=pikepdf.Name.Page,
+        MediaBox=[0, 0, pw, ph], BleedBox=[0, 0, pw, ph], TrimBox=[b, b, pw - b, ph - b],
+        Resources=pikepdf.Dictionary(XObject=pikepdf.Dictionary(Im0=img)),
+        Contents=content,
+    )
+    pdf.pages.append(pikepdf.Page(page))
+    icc = pikepdf.Stream(pdf, Path(CMYK_ICC).read_bytes())
+    icc.N = 4
+    pdf.Root.OutputIntents = pikepdf.Array([pikepdf.Dictionary(
+        Type=pikepdf.Name.OutputIntent, S=pikepdf.Name.GTS_PDFX,
+        OutputConditionIdentifier="CGATS TR 001", OutputCondition="SWOP (Publication) Grade 5 Paper",
+        RegistryName="http://www.color.org", Info="U.S. Web Coated (SWOP)", DestOutputProfile=icc)])
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("D:%Y%m%d%H%M%S+00'00'")
+    pdf.docinfo.Title = "Murder in Tamsin Falls - Cover"
+    pdf.docinfo.Author = "Mabel Quinnell"
+    pdf.docinfo.Creator = "fix_designer.py"
+    pdf.docinfo.CreationDate = pdf.docinfo.ModDate = now
+    pdf.docinfo.GTS_PDFXVersion = "PDF/X-1:2001"
+    pdf.docinfo.GTS_PDFXConformance = "PDF/X-1a:2001"
+    pdf.docinfo.Trapped = pikepdf.Name("/False")
+    pdf.save(path, min_version="1.3", force_version="1.3")
+
+
+def guides(rgb):
+    g = rgb.copy()
+    d = ImageDraw.Draw(g)
+    px = lambda v: round(v * DPI)
+    trim = (px(BLEED), px(BLEED), W - px(BLEED), H - px(BLEED))
+    d.rectangle(trim, outline=(0, 200, 255), width=4)
+    for x in (PANEL, PANEL + SPINE_PX):
+        d.line((x, 0, x, H), fill=(0, 200, 255), width=4)
+    s = 0.25
+    for x0, x1 in ((BLEED + s, BLEED + TRIM_W - s), (BLEED + TRIM_W + SPINE + s, SHEET_W_IN - BLEED - s)):
+        d.rectangle((px(x0), px(BLEED + s), px(x1), H - px(BLEED + s)), outline=(255, 0, 200), width=4)
+    d.rectangle((px(6.27), px(9.43), px(8.02), px(10.727)), outline=(255, 220, 0), width=6)
+    return g
+
+
+def main():
+    with tempfile.TemporaryDirectory() as t:
+        tmp = Path(t)
+        src = render_source(tmp)
+        back = panel(src, *BACK_X, outer="left")
+        front = panel(src, *FRONT_X, outer="right")
+        sp = render_spine(tmp)
+    check_spine_text(sp)
+    sheet = Image.new("RGB", (W, H))
+    sheet.paste(back, (0, 0))
+    sheet.paste(sp, (PANEL, 0))
+    sheet.paste(front, (PANEL + SPINE_PX, 0))
+    to_pdf(sheet, OUT)
+    sheet.resize((W // 4, H // 4), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_preview.png"))
+    guides(sheet).resize((W // 4, H // 4), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_guides.png"))
+    print("wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()
