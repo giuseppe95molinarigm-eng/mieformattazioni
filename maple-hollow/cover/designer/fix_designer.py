@@ -36,6 +36,7 @@ SPINE_PX = round(SPINE * DPI)                                   # 240
 # Canva page rendered at 440 dpi: back = x 0..3419, spine 3421..3794, front 3797..7231;
 # the top 12 rows are white (Canva's page box is offset by 8 pt).
 RENDER_DPI = 440
+SRC_H_PX = 747 / 72 * RENDER_DPI     # Canva page height (747 pt) at RENDER_DPI
 BACK_X, FRONT_X, TOP = (0, 3420), (3797, 7232), 12
 
 FRONT_SHIFT = 45
@@ -119,47 +120,55 @@ def check_spine_text(sp):
     assert cols.min() >= edge and cols.max() < SPINE_PX - edge, (cols.min(), cols.max())
 
 
-TAGLINE = "50 CASES. ONE YEAR. ONE HIDDEN KILLER."
-TAG_BAND = (4130, 4270)      # rows of the tagline text on the red banner (400 dpi sheet)
+# Canva's banner lettering (Cormorant SC) is thin and reads poorly in print: both red banners on
+# the front are repainted in Cinzel Bold, centred on the original line, same width.
+# (text, line box in Canva points from `pdftotext -bbox`: xMin, yMin, xMax, yMax)
+BANNERS = [
+    ("A TAMSIN FALLS CASEBOOK \u00b7 BOOK ONE", (712.46, 28.78, 1085.23, 45.81)),
+    ("50 CASES. ONE YEAR. ONE HIDDEN KILLER.", (693.51, 676.52, 1121.40, 695.41)),
+]
 
 
-def retype_tagline(sheet):
-    """Canva's tagline font (Cormorant SC) prints thin; repaint it in Cinzel Bold, same place and size."""
+def canva_to_sheet(x, y):
+    """Canva page points -> front-panel pixels on the 400 dpi sheet (see panel())."""
+    k = RENDER_DPI / 72
+    extra = (round(SRC_H_PX) - TOP) - H
+    return (x * k - FRONT_X[0] + PANEL + SPINE_PX,
+            y * k - TOP - (extra // 2 - FRONT_SHIFT))
+
+
+def retype_banner(sheet, text, box):
     import cv2
     from PIL import ImageFont
     a = np.asarray(sheet).copy()
-    x0 = PANEL + SPINE_PX
-    y0, y1 = TAG_BAND
-    reg = a[y0:y1, x0:].astype(int)
+    bx0, by0 = canva_to_sheet(box[0], box[1])
+    bx1, by1 = canva_to_sheet(box[2], box[3])
+    x0, y0, x1, y1 = int(bx0) - 8, int(by0) - 8, int(bx1) + 8, int(by1) + 8
+    reg = a[y0:y1, x0:x1].astype(int)
     r, g, b = reg[..., 0], reg[..., 1], reg[..., 2]
     cream = (r > 170) & (g > 140) & (b > 100) & (r - b < 110) & (r - b > 15)
-    rows = np.where(cream.sum(1) > 40)[0]
-    cols = np.where(cream[rows.min():rows.max() + 1].any(0))[0]
-    cols = cols[(cols > 200) & (cols < reg.shape[1] - 200)]
-    ty0, ty1, tx0, tx1 = rows.min(), rows.max(), cols.min(), cols.max()
-    mask = np.zeros(reg.shape[:2], np.uint8)
-    mask[ty0:ty1 + 1, tx0:tx1 + 1] = cream[ty0:ty1 + 1, tx0:tx1 + 1]
-    mask = cv2.dilate(mask * 255, np.ones((7, 7), np.uint8))
-    px = reg[ty0:ty1 + 1, tx0:tx1 + 1][cream[ty0:ty1 + 1, tx0:tx1 + 1]]
+    rows = np.where(cream.sum(1) > 0.02 * reg.shape[1])[0]
+    ty0, ty1 = rows.min(), rows.max()                     # cap height of the old lettering
+    mask = cv2.dilate(cream.astype(np.uint8) * 255, np.ones((7, 7), np.uint8))
+    px = reg[cream]
     color = tuple(int(v) for v in px[px.sum(1) >= np.percentile(px.sum(1), 80)].mean(0))
-    clean = cv2.inpaint(np.ascontiguousarray(a[y0:y1, x0:]), mask, 9, cv2.INPAINT_TELEA)
-    a[y0:y1, x0:] = clean
+    a[y0:y1, x0:x1] = cv2.inpaint(np.ascontiguousarray(a[y0:y1, x0:x1]), mask, 9, cv2.INPAINT_TELEA)
     out = Image.fromarray(a)
-    # Cinzel Bold sized to the original cap height and line width
     font_path = str(FONTS / "static" / "Cinzel-700.ttf")
-    cap_h, width = ty1 - ty0 + 1, tx1 - tx0 + 1
+    cap_h, width = ty1 - ty0 + 1, bx1 - bx0
     size = 40
     while True:
-        f = ImageFont.truetype(font_path, size)
-        bb = f.getbbox(TAGLINE)
-        if bb[3] - bb[1] >= cap_h or bb[2] - bb[0] >= width:
+        f = ImageFont.truetype(font_path, size + 1)
+        cb = f.getbbox("H")
+        if cb[3] - cb[1] > cap_h or f.getlength(text) > width:
             break
         size += 1
+    f = ImageFont.truetype(font_path, size)
     d = ImageDraw.Draw(out)
-    cx, cy = x0 + (tx0 + tx1) / 2, y0 + (ty0 + ty1) / 2
-    bb = d.textbbox((0, 0), TAGLINE, font=f)
-    d.text((cx - (bb[0] + bb[2]) / 2, cy - (bb[1] + bb[3]) / 2), TAGLINE, font=f, fill=color)
-    print(f"tagline: Cinzel Bold {size}px, colour {color}")
+    cb = f.getbbox("H")
+    cx, cy = (bx0 + bx1) / 2, y0 + (ty0 + ty1) / 2
+    d.text((cx - f.getlength(text) / 2, cy - (cb[1] + cb[3]) / 2), text, font=f, fill=color)
+    print(f"{text}: Cinzel Bold {size}px, cap {cap_h}px, width {f.getlength(text):.0f}/{width:.0f}px, colour {color}")
     return out
 
 
@@ -309,7 +318,8 @@ def main():
     sheet.paste(back, (0, 0))
     sheet.paste(sp, (PANEL, 0))
     sheet.paste(front, (PANEL + SPINE_PX, 0))
-    sheet = retype_tagline(sheet)
+    for text, box in BANNERS:
+        sheet = retype_banner(sheet, text, box)
     to_pdf(sheet, OUT)
     sheet.resize((W // 4, H // 4), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_preview.png"))
     guides(sheet).resize((W // 4, H // 4), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_guides.png"))
