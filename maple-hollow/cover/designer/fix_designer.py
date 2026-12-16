@@ -38,6 +38,7 @@ SPINE_PX = round(SPINE * DPI)                                   # 240
 RENDER_DPI = 440
 BACK_X, FRONT_X, TOP = (0, 3420), (3797, 7232), 12
 
+FRONT_SHIFT = 45
 NAVY = (5, 17, 36)
 CREAM = "#f9edcf"
 
@@ -49,12 +50,17 @@ def render_source(tmp):
     return Image.open(tmp / "src.png").convert("RGB")
 
 
-def panel(src, x0, x1, outer):
-    """Crop one panel, centre it vertically in 4500 px, pad the outer (non-spine) edge by mirroring."""
+def panel(src, x0, x1, outer, shift=0):
+    """Crop one panel, centre it vertically in 4500 px (moved down by `shift` px, the top
+    filled by mirroring), pad the outer (non-spine) edge by mirroring."""
     p = np.asarray(src.crop((x0, TOP, x1, src.height)))
     extra = p.shape[0] - H
     assert extra >= 0, extra
-    p = p[extra // 2: extra // 2 + H]
+    top = extra // 2 - shift
+    if top < 0:
+        p = np.concatenate([p[:-top][::-1], p], axis=0)
+        top = 0
+    p = p[top: top + H]
     pad = PANEL - p.shape[1]
     assert 0 <= pad < 60, pad          # < 3.8 mm, lands mostly in the bleed
     if pad:
@@ -176,7 +182,8 @@ def main():
         tmp = Path(t)
         src = render_source(tmp)
         back = panel(src, *BACK_X, outer="left")
-        front = panel(src, *FRONT_X, outer="right")
+        # the series banner sat 5.3 mm from the top trim; 45 px (2.9 mm) lower puts it at 8.2 mm
+        front = panel(src, *FRONT_X, outer="right", shift=FRONT_SHIFT)
         sp = render_spine(tmp)
     check_spine_text(sp)
     sheet = Image.new("RGB", (W, H))
