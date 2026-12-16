@@ -52,7 +52,7 @@ body { font-family: var(--serif); color: var(--ink); font-size: 10.5pt; line-hei
   padding: var(--top) var(--out) var(--bot) var(--gut);            /* recto: gutter left */
 }
 .page.verso { padding: var(--top) var(--gut) var(--bot) var(--out); } /* verso: gutter right */
-@media print { body { background: none; } .page { margin: 0; } }
+@media print { html, body, .page { background: none; } .page { margin: 0; } }
 
 .folio {
   position: absolute; bottom: 0.55in; left: var(--gut); right: var(--out);
