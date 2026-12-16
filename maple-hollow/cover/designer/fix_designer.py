@@ -205,22 +205,38 @@ def spine_overlay(path):
     c.setFillColor(ink)
     c.setStrokeColor(ink)
 
+    from fontTools.ttLib import TTFont as FT
+    files = {"PF": FONTS / "PlayfairDisplay[wght].ttf", "Cinz": FONTS / "static" / "Cinzel-700.ttf"}
+
+    def em_box(font):
+        """Widest vertical extent any checker may use for a line: font bbox, hhea and win metrics."""
+        t = FT(files[font])
+        up = t["head"].unitsPerEm
+        hi = max(t["head"].yMax, t["hhea"].ascent, t["OS/2"].usWinAscent, t["OS/2"].sTypoAscender) / up
+        lo = min(t["head"].yMin, t["hhea"].descent, -t["OS/2"].usWinDescent, t["OS/2"].sTypoDescender) / up
+        return hi, lo
+
+    boxes = []
+
     def run(text, font, size, track, start_in):
-        """Draw text whose first letter starts `start_in` inches below the sheet top."""
-        cap = pdfmetrics.getFont(font).face.capHeight / 1000 * size if hasattr(pdfmetrics.getFont(font).face, "capHeight") else 0.7 * size
+        """Draw text whose first letter starts `start_in` inches below the sheet top. The whole
+        font box (not just the capitals) is centred across the spine, so a checker that measures
+        the line by its font box sees equal clearance at both folds."""
+        hi, lo = em_box(font)
         c.saveState()
         c.setFont(font, size)
         c.translate(cx, ph - start_in * 72)
         c.rotate(-90)
-        c.drawString(0, -cap / 2, text, charSpace=track * size)
+        c.drawString(0, -(hi + lo) / 2 * size, text, charSpace=track * size)
         c.restoreState()
-        return (pdfmetrics.stringWidth(text, font, size) + track * size * (len(text) - 1)) / 72, cap
+        boxes.append((text, (hi - lo) * size))
+        return (pdfmetrics.stringWidth(text, font, size) + track * size * (len(text) - 1)) / 72
 
     top, bottom = 0.95, SHEET_H_IN - 0.95
-    t_len, t_cap = run("MURDER IN TAMSIN FALLS", "PF", 21, 0.07, top)
-    a_size, a_track = 12, 0.24
+    t_len = run("MURDER IN TAMSIN FALLS", "PF", 18, 0.08, top)
+    a_size, a_track = 11, 0.24
     a_len = (pdfmetrics.stringWidth("MABEL QUINNELL", "Cinz", a_size) + a_track * a_size * 13) / 72
-    _, a_cap = run("MABEL QUINNELL", "Cinz", a_size, a_track, bottom - a_len)
+    run("MABEL QUINNELL", "Cinz", a_size, a_track, bottom - a_len)
     # snowflake halfway between the two runs
     fy = ph - ((top + t_len) + (bottom - a_len)) / 2 * 72
     c.setLineWidth(1.0)
@@ -238,10 +254,10 @@ def spine_overlay(path):
             c.line(bx, by, bx + ux * 1.8 - vx * w, by + uy * 1.8 - vy * w)
     c.showPage()
     c.save()
-    clear = (SPINE * 72 - max(t_cap, a_cap, 15)) / 2 / 72 * 25.4
-    assert clear >= 2.5, clear
-    print(f"spine: title cap {t_cap / 72 * 25.4:.1f} mm, author cap {a_cap / 72 * 25.4:.1f} mm, "
-          f"flake 5.3 mm; nearest fold clearance {clear:.1f} mm")
+    for text, h in boxes:
+        clear = (SPINE * 72 - h) / 2 / 72 * 25.4
+        assert clear >= 2.5, (text, clear)
+        print(f"spine: {text!r} font box {h / 72 * 25.4:.1f} mm, {clear:.1f} mm clear of each fold")
     return path
 
 
