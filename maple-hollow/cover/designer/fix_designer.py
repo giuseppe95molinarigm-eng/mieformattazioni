@@ -119,6 +119,50 @@ def check_spine_text(sp):
     assert cols.min() >= edge and cols.max() < SPINE_PX - edge, (cols.min(), cols.max())
 
 
+TAGLINE = "50 CASES. ONE YEAR. ONE HIDDEN KILLER."
+TAG_BAND = (4130, 4270)      # rows of the tagline text on the red banner (400 dpi sheet)
+
+
+def retype_tagline(sheet):
+    """Canva's tagline font (Cormorant SC) prints thin; repaint it in Cinzel Bold, same place and size."""
+    import cv2
+    from PIL import ImageFont
+    a = np.asarray(sheet).copy()
+    x0 = PANEL + SPINE_PX
+    y0, y1 = TAG_BAND
+    reg = a[y0:y1, x0:].astype(int)
+    r, g, b = reg[..., 0], reg[..., 1], reg[..., 2]
+    cream = (r > 170) & (g > 140) & (b > 100) & (r - b < 110) & (r - b > 15)
+    rows = np.where(cream.sum(1) > 40)[0]
+    cols = np.where(cream[rows.min():rows.max() + 1].any(0))[0]
+    cols = cols[(cols > 200) & (cols < reg.shape[1] - 200)]
+    ty0, ty1, tx0, tx1 = rows.min(), rows.max(), cols.min(), cols.max()
+    mask = np.zeros(reg.shape[:2], np.uint8)
+    mask[ty0:ty1 + 1, tx0:tx1 + 1] = cream[ty0:ty1 + 1, tx0:tx1 + 1]
+    mask = cv2.dilate(mask * 255, np.ones((7, 7), np.uint8))
+    px = reg[ty0:ty1 + 1, tx0:tx1 + 1][cream[ty0:ty1 + 1, tx0:tx1 + 1]]
+    color = tuple(int(v) for v in px[px.sum(1) >= np.percentile(px.sum(1), 80)].mean(0))
+    clean = cv2.inpaint(np.ascontiguousarray(a[y0:y1, x0:]), mask, 9, cv2.INPAINT_TELEA)
+    a[y0:y1, x0:] = clean
+    out = Image.fromarray(a)
+    # Cinzel Bold sized to the original cap height and line width
+    font_path = str(FONTS / "static" / "Cinzel-700.ttf")
+    cap_h, width = ty1 - ty0 + 1, tx1 - tx0 + 1
+    size = 40
+    while True:
+        f = ImageFont.truetype(font_path, size)
+        bb = f.getbbox(TAGLINE)
+        if bb[3] - bb[1] >= cap_h or bb[2] - bb[0] >= width:
+            break
+        size += 1
+    d = ImageDraw.Draw(out)
+    cx, cy = x0 + (tx0 + tx1) / 2, y0 + (ty0 + ty1) / 2
+    bb = d.textbbox((0, 0), TAGLINE, font=f)
+    d.text((cx - (bb[0] + bb[2]) / 2, cy - (bb[1] + bb[3]) / 2), TAGLINE, font=f, fill=color)
+    print(f"tagline: Cinzel Bold {size}px, colour {color}")
+    return out
+
+
 def to_pdf(rgb, path):
     cmyk = ImageCms.profileToProfile(rgb, ImageCms.createProfile("sRGB"), CMYK_ICC,
                                      renderingIntent=ImageCms.Intent.PERCEPTUAL, outputMode="CMYK")
@@ -190,6 +234,7 @@ def main():
     sheet.paste(back, (0, 0))
     sheet.paste(sp, (PANEL, 0))
     sheet.paste(front, (PANEL + SPINE_PX, 0))
+    sheet = retype_tagline(sheet)
     to_pdf(sheet, OUT)
     sheet.resize((W // 4, H // 4), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_preview.png"))
     guides(sheet).resize((W // 4, H // 4), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_guides.png"))
