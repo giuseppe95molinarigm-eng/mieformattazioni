@@ -122,10 +122,12 @@ def check_spine_text(sp):
 
 # Canva's banner lettering (Cormorant SC) is thin and reads poorly in print: both red banners on
 # the front are repainted in Cinzel Bold, centred on the original line, same width.
-# (text, line box in Canva points from `pdftotext -bbox`: xMin, yMin, xMax, yMax)
+# (text, line box in Canva points from `pdftotext -bbox`: xMin, yMin, xMax, yMax,
+#  centre on the sheet in px or None to keep Canva's). Canva set the series line off-centre in
+#  its ribbon: the ribbon spans x 4120-6725 (notch to tip) and y 155-340, so its centre is used.
 BANNERS = [
-    ("A TAMSIN FALLS CASEBOOK \u00b7 BOOK ONE", (712.46, 28.78, 1085.23, 45.81)),
-    ("50 CASES. ONE YEAR. ONE HIDDEN KILLER.", (693.51, 676.52, 1121.40, 695.41)),
+    ("A TAMSIN FALLS CASEBOOK \u00b7 BOOK ONE", (712.46, 28.78, 1085.23, 45.81), (5422, 247)),
+    ("50 CASES. ONE YEAR. ONE HIDDEN KILLER.", (693.51, 676.52, 1121.40, 695.41), None),
 ]
 
 
@@ -137,7 +139,7 @@ def canva_to_sheet(x, y):
             y * k - TOP - (extra // 2 - FRONT_SHIFT))
 
 
-def retype_banner(sheet, text, box):
+def retype_banner(sheet, text, box, centre=None):
     import cv2
     from PIL import ImageFont
     a = np.asarray(sheet).copy()
@@ -166,7 +168,7 @@ def retype_banner(sheet, text, box):
     f = ImageFont.truetype(font_path, size)
     d = ImageDraw.Draw(out)
     cb = f.getbbox("H")
-    cx, cy = (bx0 + bx1) / 2, y0 + (ty0 + ty1) / 2
+    cx, cy = centre or ((bx0 + bx1) / 2, y0 + (ty0 + ty1) / 2)
     d.text((cx - f.getlength(text) / 2, cy - (cb[1] + cb[3]) / 2), text, font=f, fill=color)
     print(f"{text}: Cinzel Bold {size}px, cap {cap_h}px, width {f.getlength(text):.0f}/{width:.0f}px, colour {color}")
     return out
@@ -318,8 +320,8 @@ def main():
     sheet.paste(back, (0, 0))
     sheet.paste(sp, (PANEL, 0))
     sheet.paste(front, (PANEL + SPINE_PX, 0))
-    for text, box in BANNERS:
-        sheet = retype_banner(sheet, text, box)
+    for text, box, centre in BANNERS:
+        sheet = retype_banner(sheet, text, box, centre)
     to_pdf(sheet, OUT)
     sheet.resize((W // 4, H // 4), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_preview.png"))
     guides(sheet).resize((W // 4, H // 4), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_guides.png"))
