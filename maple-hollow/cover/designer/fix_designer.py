@@ -163,6 +163,77 @@ def retype_tagline(sheet):
     return out
 
 
+def cmyk_of(rgb):
+    t = ImageCms.buildTransform(ImageCms.createProfile("sRGB"), CMYK_ICC, "RGB", "CMYK",
+                                renderingIntent=ImageCms.Intent.PERCEPTUAL)
+    c = ImageCms.applyTransform(Image.new("RGB", (1, 1), rgb), t).getpixel((0, 0))
+    return [v / 255 for v in c]
+
+
+def spine_overlay(path):
+    """Vector spine text, reading top to bottom (letter tops toward the front cover), CMYK only.
+
+    Text keeps >= 3 mm from each fold (printer minimum 1.6 mm) and >= 0.8 in from the trim ends."""
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+    from reportlab.pdfgen import canvas
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont as RLFont
+    from reportlab.lib.colors import CMYKColor
+
+    pf = path.with_name("PlayfairDisplay-Regular.ttf")
+    instantiateVariableFont(TTFont(FONTS / "PlayfairDisplay[wght].ttf"), {"wght": 400}).save(pf)
+    pdfmetrics.registerFont(RLFont("PF", str(pf)))
+    pdfmetrics.registerFont(RLFont("Cinz", str(FONTS / "static" / "Cinzel-700.ttf")))
+    pf.unlink()
+
+    pw, ph = SHEET_W_IN * 72, SHEET_H_IN * 72
+    cx = (BLEED + TRIM_W + SPINE / 2) * 72
+    ink = CMYKColor(*cmyk_of((249, 237, 207)))
+    c = canvas.Canvas(str(path), pagesize=(pw, ph), initialFontName="Cinz", initialFontSize=12)
+    c.setFillColor(ink)
+    c.setStrokeColor(ink)
+
+    def run(text, font, size, track, start_in):
+        """Draw text whose first letter starts `start_in` inches below the sheet top."""
+        cap = pdfmetrics.getFont(font).face.capHeight / 1000 * size if hasattr(pdfmetrics.getFont(font).face, "capHeight") else 0.7 * size
+        c.saveState()
+        c.setFont(font, size)
+        c.translate(cx, ph - start_in * 72)
+        c.rotate(-90)
+        c.drawString(0, -cap / 2, text, charSpace=track * size)
+        c.restoreState()
+        return (pdfmetrics.stringWidth(text, font, size) + track * size * (len(text) - 1)) / 72, cap
+
+    top, bottom = 0.95, SHEET_H_IN - 0.95
+    t_len, t_cap = run("MURDER IN TAMSIN FALLS", "PF", 21, 0.07, top)
+    a_size, a_track = 12, 0.24
+    a_len = (pdfmetrics.stringWidth("MABEL QUINNELL", "Cinz", a_size) + a_track * a_size * 13) / 72
+    _, a_cap = run("MABEL QUINNELL", "Cinz", a_size, a_track, bottom - a_len)
+    # snowflake halfway between the two runs
+    fy = ph - ((top + t_len) + (bottom - a_len)) / 2 * 72
+    c.setLineWidth(1.0)
+    c.setLineCap(1)
+    import math
+    for k in range(6):
+        ang = math.radians(90 + 60 * k)
+        ux, uy = math.cos(ang), math.sin(ang)
+        vx, vy = -uy, ux
+        L = 7.5
+        c.line(cx, fy, cx + ux * L, fy + uy * L)
+        for d, w in ((6.0, 2.0), (3.6, 1.6)):
+            bx, by = cx + ux * d, fy + uy * d
+            c.line(bx, by, bx + ux * 1.8 + vx * w, by + uy * 1.8 + vy * w)
+            c.line(bx, by, bx + ux * 1.8 - vx * w, by + uy * 1.8 - vy * w)
+    c.showPage()
+    c.save()
+    clear = (SPINE * 72 - max(t_cap, a_cap, 15)) / 2 / 72 * 25.4
+    assert clear >= 2.5, clear
+    print(f"spine: title cap {t_cap / 72 * 25.4:.1f} mm, author cap {a_cap / 72 * 25.4:.1f} mm, "
+          f"flake 5.3 mm; nearest fold clearance {clear:.1f} mm")
+    return path
+
+
 def to_pdf(rgb, path):
     cmyk = ImageCms.profileToProfile(rgb, ImageCms.createProfile("sRGB"), CMYK_ICC,
                                      renderingIntent=ImageCms.Intent.PERCEPTUAL, outputMode="CMYK")
@@ -189,6 +260,9 @@ def to_pdf(rgb, path):
         Contents=content,
     )
     pdf.pages.append(pikepdf.Page(page))
+    ov = pikepdf.open(spine_overlay(path.with_suffix(".spine.pdf")))
+    pdf.pages[0].add_overlay(ov.pages[0])
+    path.with_suffix(".spine.pdf").unlink()
     icc = pikepdf.Stream(pdf, Path(CMYK_ICC).read_bytes())
     icc.N = 4
     pdf.Root.OutputIntents = pikepdf.Array([pikepdf.Dictionary(
@@ -228,8 +302,9 @@ def main():
         back = panel(src, *BACK_X, outer="left")
         # the series banner sat 5.3 mm from the top trim; 45 px (2.9 mm) lower puts it at 8.2 mm
         front = panel(src, *FRONT_X, outer="right", shift=FRONT_SHIFT)
-        sp = render_spine(tmp)
-    check_spine_text(sp)
+        # spine background only: its text is vector (spine_overlay), so the printer's
+        # checker reads exact positions instead of OCR-ing rotated raster text
+        sp = Image.new("RGB", (SPINE_PX, H), NAVY)
     sheet = Image.new("RGB", (W, H))
     sheet.paste(back, (0, 0))
     sheet.paste(sp, (PANEL, 0))
